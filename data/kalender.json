@@ -1,0 +1,37 @@
+{
+  "tahunAjaran": "2026/2027",
+  "hariEfektifSemester": {
+    "ganjil": { "hari": 136, "pekan": 23 },
+    "genap": { "hari": 123, "pekan": 21 }
+  },
+  "hariEfektifBulan": {
+    "2026-08": 24,
+    "2026-12": 18,
+    "2027-01": 24,
+    "2027-02": 23,
+    "2027-03": 14,
+    "2027-04": 25,
+    "2027-05": 21,
+    "2027-06": 17
+  },
+  "agenda": [
+    { "tanggal": "2026-08-17", "judul": "HUT Republik Indonesia", "kode": "LHB" },
+    { "tanggal": "2026-08-25", "judul": "Maulud Nabi Muhammad SAW", "kode": "LHB" },
+    { "tanggal": "2026-12-24", "judul": "Cuti Bersama", "kode": "CB" },
+    { "tanggal": "2026-12-25", "judul": "Hari Raya Natal", "kode": "LHB" },
+    { "tanggal": "2027-01-01", "judul": "Tahun Baru Masehi", "kode": "LHB" },
+    { "tanggal": "2027-01-05", "judul": "Isra' Mi'raj Nabi Muhammad SAW", "kode": "LHB" },
+    { "tanggal": "2027-02-06", "judul": "Tahun Baru Imlek 2578", "kode": "LHB" },
+    { "tanggal": "2027-03-09", "judul": "Hari Raya Nyepi Tahun Saka 1949", "kode": "LHB" },
+    { "tanggal": "2027-03-10", "judul": "Hari Raya Idul Fitri 1448 H", "kode": "LHB" },
+    { "tanggal": "2027-03-11", "judul": "Hari Raya Idul Fitri 1448 H", "kode": "LHB" },
+    { "tanggal": "2027-03-26", "judul": "Wafat Isa Almasih", "kode": "LHB" },
+    { "tanggal": "2027-03-28", "judul": "Hari Paskah", "kode": "LHB" },
+    { "tanggal": "2027-05-01", "judul": "Hari Buruh Internasional", "kode": "LHB" },
+    { "tanggal": "2027-05-06", "judul": "Kenaikan Isa Almasih", "kode": "LHB" },
+    { "tanggal": "2027-05-17", "judul": "Hari Raya Idul Adha", "kode": "LHB" },
+    { "tanggal": "2027-05-20", "judul": "Hari Raya Waisak 2571", "kode": "LHB" },
+    { "tanggal": "2027-06-01", "judul": "Hari Lahir Pancasila", "kode": "LHB" },
+    { "tanggal": "2027-06-06", "judul": "Tahun Baru Hijriyah 1449", "kode": "LHB" }
+  ]
+}
