@@ -1,0 +1,2234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPT SD Negeri Kaligede 2 Senori - Profil Sekolah</title>
+    <style>
+        /* Reset & Variabel Warna */
+        :root {
+            --primary: #0f4c81;      /* Biru Tua Akademik */
+            --secondary: #1e88e5;    /* Biru Terang */
+            --accent: #f59e0b;       /* Kuning Emas */
+            --bg-light: #f4f7f9;
+            --text-dark: #1f2937;
+            --text-muted: #6b7280;
+            --white: #ffffff;
+            --border-soft: #e5e7eb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header & Navigasi */
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            border-radius: 50%;
+            background-color: #ffffff;
+            padding: 2px;
+        }
+
+        .logo-text h1 {
+            font-size: 1.25rem;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            color: #d1d5db;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav button {
+            background: transparent;
+            border: none;
+            color: var(--white);
+            padding: 8px 14px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+
+        nav button:hover,
+        nav button.active {
+            background-color: var(--secondary);
+        }
+
+        /* Kontainer Utama */
+        main {
+            flex: 1;
+            max-width: 1100px;
+            width: 90%;
+            margin: 2rem auto;
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* HERO BANNER MODEL SLIDER HORIZONTAL + STATISTIK */
+        .hero-slider {
+            position: relative;
+            height: 500px;
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+            background-color: #1f2937;
+        }
+
+        .hero-slider-track {
+            display: flex;
+            height: 100%;
+            width: 100%;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
+        .slide-item {
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center 22%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 25px;
+            box-shadow: inset 0 -210px 140px -40px rgba(0, 0, 0, 0.84);
+        }
+
+        .slide-caption {
+            color: #ffffff;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 122px;
+            max-width: 750px;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.85);
+            padding-left: 15px;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 40%;
+            transform: translateY(-50%);
+            z-index: 3;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 2px solid #ffffff;
+            background: rgba(120, 90, 20, 0.75);
+            color: #ffffff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+        }
+
+        .slider-btn:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .prev-btn { left: 15px; }
+        .next-btn { right: 15px; }
+
+        /* Kotak Statistik Melayang di Bagian Bawah Banner */
+        .hero-stats {
+            position: absolute;
+            bottom: 34px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            width: 92%;
+            background: rgba(45, 35, 15, 0.88);
+            backdrop-filter: blur(4px);
+            border-radius: 12px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 14px 10px;
+            color: #ffffff;
+        }
+
+        .stat-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0 10px;
+        }
+
+        .stat-box:last-child { border-right: none; }
+
+        .stat-icon {
+            width: 46px;
+            height: 46px;
+            background-color: #eab308;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .stat-info h4 { font-size: 1.5rem; line-height: 1.1; margin: 0; }
+        .stat-info strong { font-size: 0.9rem; display: block; }
+        .stat-info span { font-size: 0.75rem; color: #d1d5db; }
+
+        /* Indikator Bar Horizontal di Bawah Hero Slider */
+        .hero-indicators {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-indicator-btn {
+            width: 34px;
+            height: 4px;
+            border: none;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.38);
+            cursor: pointer;
+            padding: 0;
+            transition: width 0.3s ease, background-color 0.3s ease;
+        }
+
+        .hero-indicator-btn.active {
+            width: 52px;
+            background: var(--accent);
+        }
+
+        .btn-cta {
+            background-color: var(--accent);
+            color: var(--primary);
+            border: none;
+            padding: 10px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* SAMBUTAN KEPALA SEKOLAH */
+        .sambutan-box {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+            background: var(--white);
+            padding: 1.75rem;
+            border-radius: 14px;
+            border: 1px solid var(--border-soft);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            margin-bottom: 2.25rem;
+        }
+
+        .foto-kepsek-wrap {
+            width: 210px;
+            min-height: 220px;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #e2e8f0;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #475569;
+            font-weight: 600;
+            text-align: center;
+            padding: 6px;
+        }
+
+        .foto-kepsek-wrap img {
+            display: block;
+            max-width: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .sambutan-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .sambutan-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+
+        .sambutan-content h3 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .sambutan-text {
+            color: #374151;
+            font-size: 0.95rem;
+            line-height: 1.65;
+            margin-bottom: 0.5rem;
+        }
+
+        .sambutan-full {
+            display: none;
+        }
+
+        .sambutan-full.show {
+            display: inline;
+        }
+
+        .btn-selengkapnya {
+            background: none;
+            border: none;
+            padding: 0;
+            color: #9a6b00;
+            text-decoration: underline;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .kepsek-meta {
+            margin-top: 0.25rem;
+        }
+
+        .kepsek-nama {
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .kepsek-jabatan {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* PENDIDIK DAN TENAGA KEPENDIDIKAN (PTK) */
+        .ptk-section {
+            margin-bottom: 2.25rem;
+        }
+
+        .section-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-header-row h3 {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .link-lihat-semua {
+            background: none;
+            border: none;
+            color: #9a6b00;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .ptk-carousel-wrapper {
+            position: relative;
+        }
+
+        .ptk-scroll-row {
+            display: flex;
+            align-items: stretch;
+            gap: 1rem;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding-bottom: 10px;
+            scrollbar-width: thin;
+            scrollbar-color: #cbd5e1 #f1f5f9;
+        }
+
+        .ptk-scroll-row::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .ptk-scroll-row::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 999px;
+        }
+
+        .ptk-scroll-row::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+
+        .ptk-card {
+            flex: 0 0 185px;
+            background: var(--white);
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .ptk-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.07);
+        }
+
+        .ptk-photo {
+            width: 100%;
+            height: auto;
+            min-height: 170px;
+            background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 8px 0 8px;
+            overflow: hidden;
+        }
+
+        .ptk-photo img {
+            display: block;
+            max-width: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+        .ptk-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0.8rem 0.65rem;
+            background: var(--white);
+        }
+
+        .ptk-nama {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.3;
+            margin-bottom: 4px;
+        }
+
+        .ptk-jabatan {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .ptk-nav-btn {
+            position: absolute;
+            top: 95px;
+            transform: translateY(-50%);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid #cbd5e1;
+            background: rgba(255, 255, 255, 0.94);
+            color: var(--primary);
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .ptk-nav-btn:hover {
+            background: var(--accent);
+            color: var(--text-dark);
+            border-color: var(--accent);
+        }
+
+        .ptk-prev { left: 8px; }
+        .ptk-next { right: 8px; }
+
+        /* HALAMAN SEMUA PENDIDIK & TENDIK */
+        .ptk-all-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.25rem;
+        }
+
+        .ptk-all-top h2 {
+            color: var(--primary);
+            font-size: 1.35rem;
+        }
+
+        .btn-kembali {
+            background: var(--white);
+            color: var(--primary);
+            border: 1px solid #cbd5e1;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-kembali:hover {
+            background: #e0f2fe;
+        }
+
+        .ptk-category-title {
+            color: #9a6b00;
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin: 1.15rem 0 0.85rem;
+        }
+
+        .ptk-grid-all {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .ptk-grid-all .ptk-card {
+            flex: unset;
+        }
+
+        /* KALENDER PENDIDIKAN MANDIRI */
+        .kaldik-head {
+            margin-bottom: 1.35rem;
+        }
+
+        .kaldik-head h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 0.15rem;
+        }
+
+        .kaldik-head p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        .kaldik-wrap {
+            display: grid;
+            grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .kaldik-box {
+            background: var(--white);
+            border: 1px solid var(--border-soft);
+            border-radius: 14px;
+            padding: 1.4rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .kaldik-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.15rem;
+            flex-wrap: wrap;
+        }
+
+        .kaldik-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .kaldik-arrow {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid #cbd5e1;
+            background: var(--white);
+            color: var(--primary);
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .kaldik-arrow:hover {
+            background: #e0f2fe;
+            border-color: var(--secondary);
+        }
+
+        .kaldik-bulan-label {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            min-width: 140px;
+            text-align: center;
+        }
+
+        .kaldik-today-btn {
+            background: var(--white);
+            border: 1px solid var(--accent);
+            color: #9a6b00;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+
+        .kaldik-today-btn:hover {
+            background: #fef3c7;
+        }
+
+        .kaldik-hari-header {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 6px;
+            text-align: center;
+            margin-bottom: 6px;
+        }
+
+        .kaldik-hari-header span {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            padding: 6px 0;
+        }
+
+        .kaldik-tanggal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        .kaldik-tgl {
+            aspect-ratio: 1 / 1;
+            max-height: 54px;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            background: var(--white);
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .kaldik-tgl:hover:not(.empty) {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .kaldik-tgl.empty {
+            border-color: transparent;
+            background: transparent;
+            cursor: default;
+        }
+
+        .kaldik-tgl.selected {
+            outline: 2.5px solid var(--primary);
+            outline-offset: 1px;
+        }
+
+        /* Warna Kategori Sesuai Legenda */
+        .kode-LU  { background-color: #fecdd3; border-color: #fda4af; color: #881337; }
+        .kode-LHB { background-color: #dc2626; border-color: #b91c1c; color: #ffffff; }
+        .kode-CB  { background-color: #f97316; border-color: #ea580c; color: #ffffff; }
+        .kode-LHR { background-color: #f3e8ff; border-color: #d8b4fe; color: #581c87; }
+        .kode-LS1 { background-color: #e5e7eb; border-color: #cbd5e1; color: #1f2937; }
+        .kode-LS2 { background-color: #cbd5e1; border-color: #94a3b8; color: #0f172a; }
+        .kode-KPP { background-color: #fef08a; border-color: #facc15; color: #713f12; }
+        .kode-KTS { background-color: #16a34a; border-color: #15803d; color: #ffffff; }
+        .kode-KS  { background-color: var(--secondary); border-color: var(--primary); color: #ffffff; }
+
+        .kaldik-legend {
+            margin-top: 1.25rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-soft);
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px 14px;
+            font-size: 0.78rem;
+            color: #374151;
+        }
+
+        .kaldik-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .kaldik-swatch {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            flex-shrink: 0;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+        }
+
+        .kaldik-side {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .kaldik-card {
+            background: var(--white);
+            border: 1px solid var(--border-soft);
+            border-radius: 14px;
+            padding: 1.25rem 1.4rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .kaldik-card h3 {
+            color: var(--primary);
+            font-size: 1.05rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .kaldik-agenda-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            margin-bottom: 0.95rem;
+        }
+
+        .kaldik-agenda-item {
+            font-size: 0.88rem;
+            color: #374151;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .kaldik-agenda-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .kaldik-agenda-item.active-item {
+            background: #fef9c3;
+            border-radius: 6px;
+            padding: 6px 8px;
+        }
+
+        .kaldik-agenda-tgl {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .kaldik-efektif-bln {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #9a6b00;
+            padding-top: 0.65rem;
+            border-top: 1px solid var(--border-soft);
+        }
+
+        .kaldik-sem-item {
+            font-size: 0.9rem;
+            color: #374151;
+            padding: 0.45rem 0;
+        }
+
+        .kaldik-sem-item:first-of-type {
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 0.65rem;
+            margin-bottom: 0.4rem;
+        }
+
+        /* Grid & Kartu */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-soft);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            min-width: 0;
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        /* Kartu Kegiatan Interaktif */
+        .kegiatan-card {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .kegiatan-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 18px rgba(15, 76, 129, 0.12);
+            border-color: var(--secondary);
+        }
+
+        .kegiatan-link-hint {
+            margin-top: auto;
+            padding-top: 0.9rem;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .kegiatan-card:hover .kegiatan-link-hint {
+            color: #9a6b00;
+        }
+
+        /* Tabel Profil */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            background: var(--white);
+        }
+
+        th,
+        td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: var(--white);
+            width: 30%;
+        }
+
+        /* Galeri / Kegiatan */
+        .kegiatan-img {
+            width: 100%;
+            height: 175px;
+            background-color: #dbeafe;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: bold;
+            overflow: hidden;
+        }
+
+        .kegiatan-img img {
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .badge-date {
+            display: inline-block;
+            background: #e0f2fe;
+            color: var(--primary);
+            font-size: 0.8rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        /* MODAL GALERI FOTO KEGIATAN */
+        .galeri-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(3px);
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .galeri-modal.open {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .galeri-modal-box {
+            background: var(--white);
+            width: 100%;
+            max-width: 920px;
+            max-height: 90vh;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .galeri-modal-header {
+            background: var(--primary);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .galeri-modal-header h3 {
+            font-size: 1.15rem;
+            line-height: 1.35;
+            margin-bottom: 2px;
+        }
+
+        .galeri-modal-header p {
+            font-size: 0.84rem;
+            color: #dbeafe;
+        }
+
+        .galeri-close-btn {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: var(--white);
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            font-size: 1.15rem;
+            cursor: pointer;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .galeri-close-btn:hover {
+            background: var(--accent);
+            color: var(--text-dark);
+            border-color: var(--accent);
+        }
+
+        .galeri-modal-body {
+            padding: 1.5rem;
+            overflow-y: auto;
+            background: #f8fafc;
+        }
+
+        .galeri-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 1rem;
+        }
+
+        .galeri-item {
+            background: var(--white);
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .galeri-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+        }
+
+        .galeri-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            background: #e2e8f0;
+        }
+
+        .galeri-item-caption {
+            padding: 0.55rem 0.7rem;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .galeri-empty {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            color: var(--text-muted);
+            background: var(--white);
+            border-radius: 12px;
+            border: 1px dashed #cbd5e1;
+        }
+
+        /* LIGHTBOX FOTO BESAR */
+        .lightbox-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            background: rgba(0, 0, 0, 0.92);
+            padding: 20px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-overlay.open {
+            display: flex;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 92vw;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lightbox-content img {
+            max-width: 90vw;
+            max-height: 78vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+        }
+
+        .lightbox-caption {
+            color: #f8fafc;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 18px;
+            right: 22px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-close:hover {
+            background: var(--accent);
+            color: var(--text-dark);
+        }
+
+        .lightbox-nav {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-nav:hover {
+            background: var(--accent);
+            color: var(--text-dark);
+        }
+
+        .lightbox-prev { left: 18px; }
+        .lightbox-next { right: 18px; }
+
+        /* Form Kontak */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 992px) {
+            .ptk-grid-all {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+            .kaldik-wrap {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero-slider { height: 575px; }
+            .hero-stats {
+                bottom: 30px;
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .stat-box {
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+                padding-bottom: 8px;
+                justify-content: flex-start;
+                padding-left: 20px;
+            }
+            .stat-box:last-child { border-bottom: none; padding-bottom: 0; }
+            .slide-caption { margin-bottom: 245px; font-size: 1rem; }
+
+            .sambutan-box {
+                flex-direction: column;
+                align-items: center;
+                text-align: left;
+                padding: 1.25rem;
+            }
+            .foto-kepsek-wrap {
+                width: 100%;
+                max-width: 240px;
+                min-height: 200px;
+            }
+            .ptk-card {
+                flex: 0 0 165px;
+            }
+            .ptk-grid-all {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .ptk-grid-all .ptk-card {
+                flex: unset;
+            }
+            .kaldik-legend {
+                grid-template-columns: 1fr;
+            }
+            .galeri-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .galeri-item img {
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER & NAVIGASI -->
+    <header>
+        <div class="logo-area">
+            <img src="gambar/logo.png" alt="Logo UPT SD Negeri Kaligede 2 Senori" class="logo-img">
+            <div class="logo-text">
+                <h1>UPT SD Negeri Kaligede 2 Senori</h1>
+                <p>Semangat, Mandiri, Religius, Loyalitas, Energik</p>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><button class="nav-btn active" onclick="bukaHalaman('beranda', this)">Beranda</button></li>
+                <li><button class="nav-btn" onclick="bukaHalaman('profil', this)">Profil</button></li>
+                <li><button class="nav-btn" onclick="bukaHalaman('kalender', this)">Kalender</button></li>
+                <li><button class="nav-btn" onclick="bukaHalaman('kegiatan', this)">Kegiatan</button></li>
+                <li><button class="nav-btn" onclick="bukaHalaman('kontak', this)">Kontak</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main>
+
+        <!-- HALAMAN 1: BERANDA -->
+        <section id="beranda" class="page-section active">
+            <div class="hero-slider">
+                <div class="hero-slider-track" id="heroTrack">
+                    <div class="slide-item" style="background-image: url('gambar/banner.jpg');">
+                        <div class="slide-caption">
+                            Pendidik & Tenaga Kependidikan<br>
+                            UPT SD Negeri Kaligede 2 Senori
+                        </div>
+                    </div>
+
+                    <div class="slide-item" style="background-image: url('gambar/banner-2.jpg');">
+                        <div class="slide-caption">
+                            Lingkungan Belajar Asri & Nyaman<br>
+                            UPT SD Negeri Kaligede 2 Senori
+                        </div>
+                    </div>
+
+                    <div class="slide-item" style="background-image: url('gambar/banner-3.jpg');">
+                        <div class="slide-caption">
+                            Pendidik & Tenaga Kependidikan<br>
+                            UPT SD Negeri Kaligede 2 Senori
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="slider-btn prev-btn" onclick="geserSlide(-1)" aria-label="Slide sebelumnya">&#10094;</button>
+                <button type="button" class="slider-btn next-btn" onclick="geserSlide(1)" aria-label="Slide berikutnya">&#10095;</button>
+
+                <div class="hero-stats">
+                    <div class="stat-box">
+                        <div class="stat-icon">🎓</div>
+                        <div class="stat-info">
+                            <h4>122</h4>
+                            <strong>Siswa</strong>
+                            <span>Kelas 1 sampai 6</span>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-icon">🏫</div>
+                        <div class="stat-info">
+                            <h4>6</h4>
+                            <strong>Rombel</strong>
+                            <span>Rombongan belajar</span>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-icon">👩‍🏫</div>
+                        <div class="stat-info">
+                            <h4>10</h4>
+                            <strong>Pendidik & Tendik</strong>
+                            <span>8 pendidik · 2 tendik</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-indicators" id="heroIndicators"></div>
+            </div>
+
+            <!-- SAMBUTAN KEPALA SEKOLAH -->
+            <div class="sambutan-box">
+                <div class="foto-kepsek-wrap">
+                    <img src="gambar/kepsek.jpg" alt="Wiwit Hayuni, S.Pd" onerror="this.style.display='none'; this.parentElement.textContent='Foto Kepala Sekolah';">
+                </div>
+                <div class="sambutan-content">
+                    <div class="sambutan-label">Sambutan</div>
+                    <h3>Kepala Sekolah</h3>
+                    <p class="sambutan-text">
+                        Assalamu'alaikum Warahmatullahi Wabarakatuh. Alhamdulillahi rabbil 'alamin, segala puji bagi Allah SWT atas limpahan rahmat, taufik, serta hidayah-Nya kepada kita semua. Shalawat dan salam semoga senantiasa tercurah kepada junjungan kita Nabi Muhammad SAW.<span id="sambutan-lanjutan" class="sambutan-full"> Situs web profil ini hadir sebagai wadah informasi resmi sekolah guna mempererat silaturahmi serta memudahkan akses informasi bagi para peserta didik, wali murid, dan masyarakat luas dalam mendukung tumbuh kembang dan prestasi peserta didik UPT SD Negeri Kaligede 2 Senori.</span>
+                    </p>
+                    <button type="button" id="btn-selengkapnya" class="btn-selengkapnya" onclick="toggleSambutan()">Selengkapnya</button>
+                    <div class="kepsek-meta">
+                        <div class="kepsek-nama">Wiwit Hayuni, S.Pd</div>
+                        <div class="kepsek-jabatan">Plt. Kepala Sekolah UPT SD Negeri Kaligede 2 Senori</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PENDIDIK DAN TENAGA KEPENDIDIKAN -->
+            <div class="ptk-section">
+                <div class="section-header-row">
+                    <h3>Pendidik dan Tenaga Kependidikan</h3>
+                    <button type="button" class="link-lihat-semua" onclick="bukaHalaman('semua-ptk')">Lihat semua →</button>
+                </div>
+
+                <div class="ptk-carousel-wrapper">
+                    <button type="button" class="ptk-nav-btn ptk-prev" onclick="geserPTK(-1)" aria-label="Geser ke kiri">&#10094;</button>
+                    <div class="ptk-scroll-row" id="ptkRow">
+                        <div class="ptk-card">
+                            <div class="ptk-photo">
+                                <img src="gambar/ptk-1.jpg" alt="Wiwit Hayuni, S.Pd" onerror="this.style.display='none'; this.parentElement.textContent='Foto PTK';">
+                            </div>
+                            <div class="ptk-info">
+                                <div class="ptk-nama">Wiwit Hayuni, S.Pd</div>
+                                <div class="ptk-jabatan">Plt. Kepala Sekolah</div>
+                            </div>
+                        </div>
+
+                        <div class="ptk-card">
+                            <div class="ptk-photo">
+                                <img src="gambar/ptk-2.jpg" alt="Guru Kelas 1" onerror="this.style.display='none'; this.parentElement.textContent='Foto PTK';">
+                            </div>
+                            <div class="ptk-info">
+                                <div class="ptk-nama">Ratna Setianingsih, S.Pd.</div>
+                                <div class="ptk-jabatan">Guru Kelas 1</div>
+                            </div>
+                        </div>
+
+                        <div class="ptk-card">
+                            <div class="ptk-photo">
+                                <img src="gambar/ptk-3.jpg" alt="Guru Kelas 2" onerror="this.style.display='none'; this.parentElement.textContent='Foto PTK';">
+                            </div>
+                            <div class="ptk-info">
+                                <div class="ptk-nama">Asrik Anjaroah, S.Pd.</div>
+                                <div class="ptk-jabatan">Guru Kelas 2</div>
+                            </div>
+                        </div>
+
+                        <div class="ptk-card">
+                            <div class="ptk-photo">
+                                <img src="gambar/ptk-4.jpg" alt="Guru Kelas 3" onerror="this.style.display='none'; this.parentElement.textContent='Foto PTK';">
+                            </div>
+                            <div class="ptk-info">
+                                <div class="ptk-nama">Masjidan, S.Pd.SD.</div>
+                                <div class="ptk-jabatan">Guru Kelas 3</div>
+                            </div>
+                        </div>
+
+                        <div class="ptk-card">
+                            <div class="ptk-photo">
+                                <img src="gambar/ptk-5.jpg" alt="Guru Kelas 4" onerror="this.style.display='none'; this.parentElement.textContent='Foto PTK';">
+                            </div>
+                            <div class="ptk-info">
+                                <div class="ptk-nama">Nurul Luluah, S.Pd.</div>
+                                <div class="ptk-jabatan">Guru Kelas 4</div>
+                            </div>
+                        </div>
+
+                        <div class="ptk-card">
+                            <div class="ptk-photo">
+                                <img src="gambar/ptk-6.jpg" alt="Guru Kelas 5" onerror="this.style.display='none'; this.parentElement.textContent='Foto PTK';">
+                            </div>
+                            <div class="ptk-info">
+                                <div class="ptk-nama">Aris Karyono, S.Pd.SD.</div>
+                                <div class="ptk-jabatan">Guru Kelas 5</div>
+                            </div>
+                        </div>
+
+                        <div class="ptk-card">
+                            <div class="ptk-photo">
+                                <img src="gambar/ptk-7.jpg" alt="Guru Kelas 6" onerror="this.style.display='none'; this.parentElement.textContent='Foto PTK';">
+                            </div>
+                            <div class="ptk-info">
+                                <div class="ptk-nama">Umarotina Sulistyorini, S.Pd.SD.</div>
+                                <div class="ptk-jabatan">Guru Kelas 6</div>
+                            </div>
+                        </div>
+
+                        <div class="ptk-card">
+                            <div class="ptk-photo">
+                                <img src="gambar/ptk-8.jpg" alt="Guru PAI" onerror="this.style.display='none'; this.parentElement.textContent='Foto PTK';">
+                            </div>
+                            <div class="ptk-info">
+                                <div class="ptk-nama">Khoirur Roziqin, S.Pd.</div>
+                                <div class="ptk-jabatan">Guru PAI</div>
+                            </div>
+                        </div>
+
+                        <div class="ptk-card">
+                            <div class="ptk-photo">
+                                <img src="gambar/ptk-9.jpg" alt="Guru PJOK" onerror="this.style.display='none'; this.parentElement.textContent='Foto PTK';">
+                            </div>
+                            <div class="ptk-info">
+                                <div class="ptk-nama">Eko Prayitno, S.Pd.</div>
+                                <div class="ptk-jabatan">Guru PJOK</div>
+                            </div>
+                        </div>
+
+                        <div class="ptk-card">
+                            <div class="ptk-photo">
+                                <img src="gambar/ptk-10.jpg" alt="Operator Layanan Operasional" onerror="this.style.display='none'; this.parentElement.textContent='Foto Tendik';">
+                            </div>
+                            <div class="ptk-info">
+                                <div class="ptk-nama">Mochamad Sahaludin, S.E.</div>
+                                <div class="ptk-jabatan">Operator Layanan Operasional</div>
+                            </div>
+                        </div>
+
+                        <div class="ptk-card">
+                            <div class="ptk-photo">
+                                <img src="gambar/ptk-11.jpg" alt="Penata Layanan Operasional" onerror="this.style.display='none'; this.parentElement.textContent='Foto Tendik';">
+                            </div>
+                            <div class="ptk-info">
+                                <div class="ptk-nama">Rachmat Hardiyanto, S.M.</div>
+                                <div class="ptk-jabatan">Penata Layanan Operasional</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="ptk-nav-btn ptk-next" onclick="geserPTK(1)" aria-label="Geser ke kanan">&#10095;</button>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Akreditasi A</h3>
+                    <p>Standar mutu pendidikan yang teruji dengan fasilitas pembelajaran yang mendukung kreativitas siswa.</p>
+                </div>
+                <div class="card">
+                    <h3>Tenaga Pendidik Profesional</h3>
+                    <p>Didukung oleh guru-guru berkompeten, bersertifikasi, dan berdedikasi tinggi dalam membimbing siswa.</p>
+                </div>
+                <div class="card">
+                    <h3>Lingkungan Nyaman & Aman</h3>
+                    <p>Suasana belajar yang kondusif, bersih, dan ramah anak untuk mendukung tumbuh kembang optimal.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN SEMUA PENDIDIK & TENDIK -->
+        <section id="semua-ptk" class="page-section">
+            <div class="ptk-all-top">
+                <h2>Pendidik &amp; Tendik</h2>
+                <button type="button" class="btn-kembali" onclick="bukaHalaman('beranda', document.querySelector('.nav-btn'))">← Kembali ke Beranda</button>
+            </div>
+
+            <div class="ptk-category-title">Pendidik</div>
+            <div class="ptk-grid-all">
+                <div class="ptk-card">
+                    <div class="ptk-photo">
+                        <img src="gambar/ptk-1.jpg" alt="Wiwit Hayuni, S.Pd" onerror="this.style.display='none'; this.parentElement.textContent='Foto PTK';">
+                    </div>
+                    <div class="ptk-info">
+                        <div class="ptk-nama">Wiwit Hayuni, S.Pd</div>
+                        <div class="ptk-jabatan">Plt. Kepala Sekolah</div>
+                    </div>
+                </div>
+
+                <div class="ptk-card">
+                    <div class="ptk-photo">
+                        <img src="gambar/ptk-2.jpg" alt="Guru Kelas 1" onerror="this.style.display='none'; this.parentElement.textContent='Foto PTK';">
+                    </div>
+                    <div class="ptk-info">
+                        <div class="ptk-nama">Ratna Setianingsih, S.Pd.</div>
+                        <div class="ptk-jabatan">Guru Kelas 1</div>
+                    </div>
+                </div>
+
+                <div class="ptk-card">
+                    <div class="ptk-photo">
+                        <img src="gambar/ptk-3.jpg" alt="Guru Kelas 2" onerror="this.style.display='none'; this.parentElement.textContent='Foto PTK';">
+                    </div>
+                    <div class="ptk-info">
+                        <div class="ptk-nama">Asrik Anjaroah, S.Pd.</div>
+                        <div class="ptk-jabatan">Guru Kelas 2</div>
+                    </div>
+                </div>
+
+                <div class="ptk-card">
+                    <div class="ptk-photo">
+                        <img src="gambar/ptk-4.jpg" alt="Guru Kelas 3" onerror="this.style.display='none'; this.parentElement.textContent='Foto PTK';">
+                    </div>
+                    <div class="ptk-info">
+                        <div class="ptk-nama">Masjidan, S.Pd.SD.</div>
+                        <div class="ptk-jabatan">Guru Kelas 3</div>
+                    </div>
+                </div>
+
+                <div class="ptk-card">
+                    <div class="ptk-photo">
+                        <img src="gambar/ptk-5.jpg" alt="Guru Kelas 4" onerror="this.style.display='none'; this.parentElement.textContent='Foto PTK';">
+                    </div>
+                    <div class="ptk-info">
+                        <div class="ptk-nama">Nurul Luluah, S.Pd.</div>
+                        <div class="ptk-jabatan">Guru Kelas 4</div>
+                    </div>
+                </div>
+
+                <div class="ptk-card">
+                    <div class="ptk-photo">
+                        <img src="gambar/ptk-6.jpg" alt="Guru Kelas 5" onerror="this.style.display='none'; this.parentElement.textContent='Foto PTK';">
+                    </div>
+                    <div class="ptk-info">
+                        <div class="ptk-nama">Aris Karyono, S.Pd.SD.</div>
+                        <div class="ptk-jabatan">Guru Kelas 5</div>
+                    </div>
+                </div>
+
+                <div class="ptk-card">
+                    <div class="ptk-photo">
+                        <img src="gambar/ptk-7.jpg" alt="Guru Kelas 6" onerror="this.style.display='none'; this.parentElement.textContent='Foto PTK';">
+                    </div>
+                    <div class="ptk-info">
+                        <div class="ptk-nama">Umarotina Sulistyorini, S.Pd.SD.</div>
+                        <div class="ptk-jabatan">Guru Kelas 6</div>
+                    </div>
+                </div>
+
+                <div class="ptk-card">
+                    <div class="ptk-photo">
+                        <img src="gambar/ptk-8.jpg" alt="Guru PAI" onerror="this.style.display='none'; this.parentElement.textContent='Foto PTK';">
+                    </div>
+                    <div class="ptk-info">
+                        <div class="ptk-nama">Khoirur Roziqin, S.Pd.</div>
+                        <div class="ptk-jabatan">Guru PAI</div>
+                    </div>
+                </div>
+
+                <div class="ptk-card">
+                    <div class="ptk-photo">
+                        <img src="gambar/ptk-9.jpg" alt="Guru PJOK" onerror="this.style.display='none'; this.parentElement.textContent='Foto PTK';">
+                    </div>
+                    <div class="ptk-info">
+                        <div class="ptk-nama">Eko Prayitno, S.Pd.</div>
+                        <div class="ptk-jabatan">Guru PJOK</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ptk-category-title">Tenaga Kependidikan (Tendik)</div>
+            <div class="ptk-grid-all">
+                <div class="ptk-card">
+                    <div class="ptk-photo">
+                        <img src="gambar/ptk-10.jpg" alt="Mochamad Sahaludin, S.E." onerror="this.style.display='none'; this.parentElement.textContent='Foto Tendik';">
+                    </div>
+                    <div class="ptk-info">
+                        <div class="ptk-nama">Mochamad Sahaludin, S.E.</div>
+                        <div class="ptk-jabatan">Operator Layanan Operasional</div>
+                    </div>
+                </div>
+
+                <div class="ptk-card">
+                    <div class="ptk-photo">
+                        <img src="gambar/ptk-11.jpg" alt="Rachmat Hardiyanto, S.M." onerror="this.style.display='none'; this.parentElement.textContent='Foto Tendik';">
+                    </div>
+                    <div class="ptk-info">
+                        <div class="ptk-nama">Rachmat Hardiyanto, S.M.</div>
+                        <div class="ptk-jabatan">Penata Layanan Operasional</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN KALENDER PENDIDIKAN -->
+        <section id="kalender" class="page-section">
+            <div class="kaldik-head">
+                <h2>Kalender Pendidikan</h2>
+                <p id="kaldik-ta">Tahun ajaran 2026/2027</p>
+            </div>
+
+            <div class="kaldik-wrap">
+                <div class="kaldik-box">
+                    <div class="kaldik-bar">
+                        <div class="kaldik-nav">
+                            <button type="button" class="kaldik-arrow" onclick="geserBulan(-1)" aria-label="Bulan sebelumnya">&#8249;</button>
+                            <div class="kaldik-bulan-label" id="kaldik-bulan-label">Desember 2026</div>
+                            <button type="button" class="kaldik-arrow" onclick="geserBulan(1)" aria-label="Bulan berikutnya">&#8250;</button>
+                        </div>
+                        <button type="button" class="kaldik-today-btn" onclick="lompatHariIni()">Hari ini</button>
+                    </div>
+
+                    <div class="kaldik-hari-header">
+                        <span>Sen</span>
+                        <span>Sel</span>
+                        <span>Rab</span>
+                        <span>Kam</span>
+                        <span>Jum</span>
+                        <span>Sab</span>
+                        <span>Min</span>
+                    </div>
+
+                    <div class="kaldik-tanggal-grid" id="kaldik-grid"></div>
+
+                    <div class="kaldik-legend">
+                        <div class="kaldik-legend-item"><span class="kaldik-swatch kode-LU"></span><span>LU Libur Umum (hari Minggu)</span></div>
+                        <div class="kaldik-legend-item"><span class="kaldik-swatch kode-LHB"></span><span>LHB Libur Hari Besar</span></div>
+                        <div class="kaldik-legend-item"><span class="kaldik-swatch kode-CB"></span><span>CB Cuti Bersama</span></div>
+                        <div class="kaldik-legend-item"><span class="kaldik-swatch kode-LHR"></span><span>LHR Libur Sekitar Hari Raya</span></div>
+                        <div class="kaldik-legend-item"><span class="kaldik-swatch kode-LS1"></span><span>LS1 Libur Semester 1</span></div>
+                        <div class="kaldik-legend-item"><span class="kaldik-swatch kode-LS2"></span><span>LS2 Libur Semester 2</span></div>
+                        <div class="kaldik-legend-item"><span class="kaldik-swatch kode-KPP"></span><span>KPP Kegiatan Permulaan Puasa</span></div>
+                        <div class="kaldik-legend-item"><span class="kaldik-swatch kode-KTS"></span><span>KTS Kegiatan Tengah Semester</span></div>
+                        <div class="kaldik-legend-item"><span class="kaldik-swatch kode-KS"></span><span>KS Kegiatan Sekolah</span></div>
+                    </div>
+                </div>
+
+                <div class="kaldik-side">
+                    <div class="kaldik-card">
+                        <h3>Keterangan bulan ini</h3>
+                        <ul class="kaldik-agenda-list" id="kaldik-agenda-list"></ul>
+                        <div class="kaldik-efektif-bln" id="kaldik-efektif-bln">Hari efektif bulan ini: -</div>
+                    </div>
+
+                    <div class="kaldik-card">
+                        <h3>Hari efektif semester</h3>
+                        <div class="kaldik-sem-item" id="kaldik-sem-ganjil">Semester Ganjil: -</div>
+                        <div class="kaldik-sem-item" id="kaldik-sem-genap">Semester Genap: -</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 2: PROFIL -->
+        <section id="profil" class="page-section">
+            <div class="card" style="margin-bottom: 1.5rem;">
+                <h3>Identitas Sekolah</h3>
+                <table>
+                    <tr>
+                        <th>Nama Sekolah</th>
+                        <td>UPT SD Negeri Kaligede 2 Senori</td>
+                    </tr>
+                    <tr>
+                        <th>NPSN</th>
+                        <td>20505650</td>
+                    </tr>
+                    <tr>
+                        <th>Status</th>
+                        <td>Negeri</td>
+                    </tr>
+                    <tr>
+                        <th>Alamat</th>
+                        <td>Jl. Kedewan No. 70, Desa Kaligede, Kec. Senori, Kab. Tuban 62365</td>
+                    </tr>
+                    <tr>
+                        <th>Kurikulum</th>
+                        <td>Kurikulum Merdeka</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Visi Sekolah</h3>
+                    <p>"Terwujudnya Siswa yang Religius, Terampil, Berahklak Mulia, Berprestasi dan Peduli Lingkungan."</p>
+                </div>
+                <div class="card" style="grid-column: span 2;">
+                    <h3>Misi Sekolah</h3>
+                    <ul style="margin-left: 1.2rem;">
+                        <li>Meningkatkan keimanan, ketaqwaan terhadap Tuhan Yang Maha Esa dan berakhlak mulia</li>
+                        <li>Melaksanakan pembelajaran aktif, inovatif, kreatif, dan efektif di bidang akademik dan non akademik.</li>
+                        <li>Mewujudkan suasana sekolah yang menjunjung tinggi nilai budaya lokal dan nasional.</li>
+                        <li>Membina kemandirian peserta didik melalui kegiatan pembiasaan dan pengembangan diri yang terencana dan berkesinambungan.</li>
+                        <li>Mewujudkan proses pembelajaran yang berbasis IPTEK.</li>
+                        <li>Menanamkan rasa kepedulian terhadap lingkungan sebagai wahana pembelajaran.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 3: KEGIATAN -->
+        <section id="kegiatan" class="page-section">
+            <h2 style="color: var(--primary); margin-bottom: 0.5rem;">Berita & Kegiatan Sekolah</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Klik salah satu kartu kegiatan untuk melihat koleksi foto dokumentasi.</p>
+
+            <div class="grid-3">
+                <div class="card kegiatan-card" role="button" tabindex="0" onclick="bukaGaleriKegiatan('prestasi-2026')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); bukaGaleriKegiatan('prestasi-2026'); }">
+                    <div class="kegiatan-img">
+                        <img src="gambar/kegiatan-1.jpg" alt="Deretan Prestasi Juara Siswa & Tim UPT SDN Kaligede 2 Tahun 2026" onerror="this.style.display='none'; this.parentElement.textContent='Foto Prestasi 2026';">
+                    </div>
+                    <span class="badge-date">Lomba-Lomba</span>
+                    <h3>Deretan Prestasi Juara Siswa & Tim UPT SDN Kaligede 2 Tahun 2026</h3>
+                    <p>Selamat atas Capaian Juara Siswa UPT SDN Kaligede 2 Tahun 2026</p>
+                    <span class="kegiatan-link-hint">Lihat Galeri Foto →</span>
+                </div>
+
+                <div class="card kegiatan-card" role="button" tabindex="0" onclick="bukaGaleriKegiatan('prestasi-siswa')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); bukaGaleriKegiatan('prestasi-siswa'); }">
+                    <div class="kegiatan-img">
+                        <img src="gambar/kegiatan-2.jpg" alt="BAZNAS" onerror="this.style.display='none'; this.parentElement.textContent='Foto Lomba Akademik';">
+                    </div>
+                    <span class="badge-date">BAZNAS</span>
+                    <h3>Penerima BAZNAS</h3>
+                    <p>Siswa-siswi UPT SD Negeri Kaligede 2 Senori.</p>
+                    <span class="kegiatan-link-hint">Lihat Galeri Foto →</span>
+                </div>
+
+                <div class="card kegiatan-card" role="button" tabindex="0" onclick="bukaGaleriKegiatan('literasi-pagi')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); bukaGaleriKegiatan('literasi-pagi'); }">
+                    <div class="kegiatan-img">
+                        <img src="gambar/kegiatan-3.jpg" alt="Purna Siswa-Siswi Kelas 6" onerror="this.style.display='none'; this.parentElement.textContent='Foto Purna Siswa Kelas 6';">
+                    </div>
+                    <span class="badge-date">Purna Siswa-Siswi Kelas 6</span>
+                    <h3>Langkah Pertama Menuju Masa Depan Gemilang</h3>
+                    <p>Selamat kepada Seluruh Siswa-Siswi Kelas VI!
+Hari ini bukan sekadar garis akhir dari enam tahun perjalanan belajar di bangku sekolah dasar, melainkan gerbang awal menuju petualangan baru. Teruslah rasa ingin tahu kalian menyala, tetap rendah hati, dan jadilah anak-anak hebat yang membanggakan keluarga serta bangsa.</p>
+                    <span class="kegiatan-link-hint">Lihat Galeri Foto →</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 4: KONTAK -->
+        <section id="kontak" class="page-section">
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Informasi Kontak</h3>
+                    <p style="margin-bottom: 1rem;">Silakan hubungi kami pada jam kerja (Senin - Sabtu, pukul 07.00 - 14.00 WIB).</p>
+                    <p><strong>Alamat:</strong><br>Jl. Kedewan No. 70, Desa Kaligede, Kec. Senori, Kab. Tuban 62365</p><br>
+                    <p><strong>Telepon:</strong><br>081230323180</p><br>
+                    <p><strong>Email:</strong><br>sdnkaligede02@gmail.com</p>
+                </div>
+
+                <div class="card" style="grid-column: span 2;">
+                    <h3>Kirim Pesan / Pertanyaan</h3>
+                    <form onsubmit="kirimPesan(event)">
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap</label>
+                            <input type="text" id="nama" required placeholder="Masukkan nama Anda">
+                        </div>
+                        <div class="form-group">
+                            <label for="subjek">Perihal</label>
+                            <input type="text" id="subjek" required placeholder="Contoh: Informasi PPDB / Kunjungan">
+                        </div>
+                        <div class="form-group">
+                            <label for="pesan">Isi Pesan</label>
+                            <textarea id="pesan" rows="4" required placeholder="Tuliskan pesan atau pertanyaan Anda..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-cta">Kirim Pesan</button>
+                    </form>
+                    <p id="status-pesan" style="margin-top: 1rem; color: green; font-weight: bold; display: none;"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL GALERI FOTO KEGIATAN -->
+    <div id="galeriModal" class="galeri-modal" onclick="tutupGaleriJikaBackdrop(event)">
+        <div class="galeri-modal-box">
+            <div class="galeri-modal-header">
+                <div>
+                    <h3 id="galeriJudul">Galeri Kegiatan</h3>
+                    <p id="galeriSubjudul">Klik foto untuk memperbesar</p>
+                </div>
+                <button type="button" class="galeri-close-btn" onclick="tutupGaleriModal()" aria-label="Tutup galeri">✕</button>
+            </div>
+            <div class="galeri-modal-body">
+                <div id="galeriGrid" class="galeri-grid"></div>
+                <div id="galeriKosong" class="galeri-empty" style="display:none;">
+                    Belum ada foto yang dimuat pada folder kegiatan ini. Pastikan file foto sudah diletakkan sesuai daftar path di kode.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX FOTO BESAR -->
+    <div id="lightboxOverlay" class="lightbox-overlay" onclick="tutupLightboxJikaBackdrop(event)">
+        <button type="button" class="lightbox-close" onclick="tutupLightbox()" aria-label="Tutup foto besar">✕</button>
+        <button type="button" class="lightbox-nav lightbox-prev" onclick="geserLightbox(-1)" aria-label="Foto sebelumnya">&#10094;</button>
+        <div class="lightbox-content">
+            <img id="lightboxImg" src="" alt="">
+            <div id="lightboxCaption" class="lightbox-caption"></div>
+        </div>
+        <button type="button" class="lightbox-nav lightbox-next" onclick="geserLightbox(1)" aria-label="Foto berikutnya">&#10095;</button>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 UPT SD Negeri Kaligede 2 Senori. Hak Cipta Dilindungi Undang-Undang.</p>
+        <p style="font-size: 0.8rem; color: #cbd5e1; margin-top: 4px;">Design By Kalerot</p>
+    </footer>
+
+    <!-- JAVASCRIPT NAVIGASI, SLIDER, GALERI KEGIATAN & KALENDER PENDIDIKAN -->
+    <script>
+        function bukaHalaman(idHalaman, tombolAktif) {
+            const semuaHalaman = document.querySelectorAll('.page-section');
+            semuaHalaman.forEach(halaman => halaman.classList.remove('active'));
+
+            const semuaTombol = document.querySelectorAll('.nav-btn');
+            semuaTombol.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(idHalaman).classList.add('active');
+            if (tombolAktif) {
+                tombolAktif.classList.add('active');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        const heroTrack = document.getElementById('heroTrack');
+        const heroSlides = Array.from(heroTrack.querySelectorAll('.slide-item'));
+        const heroIndicators = document.getElementById('heroIndicators');
+        let indeksSlide = 0;
+
+        function renderHeroIndicators() {
+            heroIndicators.innerHTML = '';
+            heroSlides.forEach((_, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'hero-indicator-btn' + (idx === indeksSlide ? ' active' : '');
+                btn.setAttribute('aria-label', `Slide ${idx + 1}`);
+                btn.onclick = () => keSlide(idx);
+                heroIndicators.appendChild(btn);
+            });
+        }
+
+        function keSlide(index) {
+            const total = heroSlides.length;
+            if (total === 0) return;
+            indeksSlide = (index + total) % total;
+            heroTrack.style.transform = `translateX(-${indeksSlide * 100}%)`;
+
+            const bars = Array.from(heroIndicators.children);
+            bars.forEach((bar, idx) => {
+                bar.classList.toggle('active', idx === indeksSlide);
+            });
+        }
+
+        function geserSlide(arah) {
+            if (heroSlides.length <= 1) return;
+            keSlide(indeksSlide + arah);
+        }
+
+        renderHeroIndicators();
+        keSlide(0);
+
+        function toggleSambutan() {
+            const lanjutan = document.getElementById('sambutan-lanjutan');
+            const tombol = document.getElementById('btn-selengkapnya');
+            const terbuka = lanjutan.classList.toggle('show');
+            tombol.textContent = terbuka ? 'Sembunyikan' : 'Selengkapnya';
+        }
+
+        function geserPTK(arah) {
+            const row = document.getElementById('ptkRow');
+            row.scrollBy({ left: arah * 220, behavior: 'smooth' });
+        }
+
+        function kirimPesan(event) {
+            event.preventDefault();
+            const nama = document.getElementById('nama').value;
+            const status = document.getElementById('status-pesan');
+            status.style.display = 'block';
+            status.textContent = `Terima kasih, ${nama}. Simulasi pesan Anda telah dicatat.`;
+            event.target.reset();
+        }
+
+        /* ==========================================================
+           GALERI FOTO KEGIATAN (SILAKAN ATUR NAMA FILE DI FOLDER ANDA)
+           ========================================================== */
+        const GALERI_KEGIATAN = {
+            "prestasi-2026": {
+                judul: "Deretan Prestasi Juara Siswa & Tim UPT SDN Kaligede 2 Tahun 2026",
+                kategori: "Lomba-lomba 2026",
+                foto: [
+                    { src: "gambar/kegiatan/prestasi-2026/1.jpg", caption: "Juara 3 Lomba Baca Puisi Putri Tingkat SD/MI" },
+                    { src: "gambar/kegiatan/prestasi-2026/2.jpg", caption: "Juara 3 Lomba LKBB Tingkat SD/MI" },
+                    { src: "gambar/kegiatan/prestasi-2026/3.jpg", caption: "Juara 1 Lomba Hadroh Tingkat SD/MI" },
+                    { src: "gambar/kegiatan/prestasi-2026/4.jpg", caption: "Juara 2 Lomba Baca Puisi Putra SD/MI" },
+                    { src: "gambar/kegiatan/prestasi-2026/5.jpg", caption: "Juara Harapan 1 Lomba Menyanyi Putri SD/MI" },
+                    { src: "gambar/kegiatan/prestasi-2026/6.jpg", caption: "Juara 1 Kaligrafi Kontemporer Putra SD/MI" },
+                    { src: "gambar/kegiatan/prestasi-2026/7.jpg", caption: "Juara 1 Lomba Adzan Tingkat SD/MI" },
+                    { src: "gambar/kegiatan/prestasi-2026/8.jpg", caption: "Juara Harapan 1 Kaligrafi Kontemporer Putri SD/MI" },
+                    { src: "gambar/kegiatan/prestasi-2026/9.jpg", caption: "Juara 3 Lomba Sepak Bola SD/MI" },
+                    { src: "gambar/kegiatan/prestasi-2026/10.jpg", caption: "Juara 3 Lomba Gobak Sodor SD/MI" },
+                    { src: "gambar/kegiatan/prestasi-2026/11.jpg", caption: "Juara Harapan 3 Lomba Mendongeng Putri SD/MI" }
+                ]
+            },
+            "prestasi-siswa": {
+                judul: "Penerima BAZNAS",
+                kategori: "BAZNAS · 2026",
+                foto: [
+                    { src: "gambar/kegiatan/lain-lain-2026/1.jpg", caption: "Penerima BAZNAS 2026" }
+                ]
+            },
+            "literasi-pagi": {
+                judul: "Langkah Pertama Menuju Masa Depan Gemilang",
+                kategori: "Purna Siswa-Siswi Kelas 6",
+                foto: [
+                    { src: "gambar/kegiatan/purna-siswa/1.jpg", caption: "Langkah Pertama Menuju Masa Depan Gemilang" },
+                    { src: "gambar/kegiatan/purna-siswa/2.jpg", caption: "Cinta, Bu Ratna" },
+                    { src: "gambar/kegiatan/purna-siswa/3.jpg", caption: "Cinta, Pak Aris" },
+                    { src: "gambar/kegiatan/purna-siswa/4.jpg", caption: "Perwakilan Ortu" }
+                ]
+            }
+        };
+
+        let fotoAktifList = [];
+        let indeksLightbox = 0;
+
+        function bukaGaleriKegiatan(key) {
+            const data = GALERI_KEGIATAN[key];
+            if (!data) return;
+
+            const modal = document.getElementById("galeriModal");
+            const judulEl = document.getElementById("galeriJudul");
+            const subjudulEl = document.getElementById("galeriSubjudul");
+            const gridEl = document.getElementById("galeriGrid");
+            const kosongEl = document.getElementById("galeriKosong");
+
+            judulEl.textContent = data.judul;
+            const daftarFoto = Array.isArray(data.foto) ? data.foto : [];
+            fotoAktifList = daftarFoto;
+            subjudulEl.textContent = `${data.kategori} · ${daftarFoto.length} foto (klik foto untuk memperbesar)`;
+
+            gridEl.innerHTML = "";
+
+            if (daftarFoto.length === 0) {
+                kosongEl.style.display = "block";
+            } else {
+                kosongEl.style.display = "none";
+                let jumlahTermuat = 0;
+
+                daftarFoto.forEach((item, idx) => {
+                    const src = typeof item === "string" ? item : item.src;
+                    const caption = typeof item === "string" ? `Foto ${idx + 1}` : (item.caption || `Foto ${idx + 1}`);
+
+                    const card = document.createElement("div");
+                    card.className = "galeri-item";
+                    card.onclick = () => bukaLightbox(idx);
+
+                    const img = document.createElement("img");
+                    img.src = src;
+                    img.alt = caption;
+                    img.loading = "lazy";
+                    img.onerror = () => {
+                        card.remove();
+                        jumlahTermuat = gridEl.children.length;
+                        if (jumlahTermuat === 0) {
+                            kosongEl.style.display = "block";
+                        }
+                    };
+
+                    const cap = document.createElement("div");
+                    cap.className = "galeri-item-caption";
+                    cap.textContent = caption;
+
+                    card.appendChild(img);
+                    card.appendChild(cap);
+                    gridEl.appendChild(card);
+                    jumlahTermuat++;
+                });
+            }
+
+            modal.classList.add("open");
+            document.body.style.overflow = "hidden";
+        }
+
+        function tutupGaleriModal() {
+            document.getElementById("galeriModal").classList.remove("open");
+            if (!document.getElementById("lightboxOverlay").classList.contains("open")) {
+                document.body.style.overflow = "";
+            }
+        }
+
+        function tutupGaleriJikaBackdrop(event) {
+            if (event.target.id === "galeriModal") {
+                tutupGaleriModal();
+            }
+        }
+
+        function bukaLightbox(index) {
+            if (!fotoAktifList.length) return;
+            indeksLightbox = (index + fotoAktifList.length) % fotoAktifList.length;
+            const item = fotoAktifList[indeksLightbox];
+            const src = typeof item === "string" ? item : item.src;
+            const caption = typeof item === "string" ? `Foto ${indeksLightbox + 1}` : (item.caption || `Foto ${indeksLightbox + 1}`);
+
+            document.getElementById("lightboxImg").src = src;
+            document.getElementById("lightboxImg").alt = caption;
+            document.getElementById("lightboxCaption").textContent = `${caption} (${indeksLightbox + 1} / ${fotoAktifList.length})`;
+            document.getElementById("lightboxOverlay").classList.add("open");
+        }
+
+        function tutupLightbox() {
+            document.getElementById("lightboxOverlay").classList.remove("open");
+            if (!document.getElementById("galeriModal").classList.contains("open")) {
+                document.body.style.overflow = "";
+            }
+        }
+
+        function tutupLightboxJikaBackdrop(event) {
+            if (event.target.id === "lightboxOverlay") {
+                tutupLightbox();
+            }
+        }
+
+        function geserLightbox(arah) {
+            bukaLightbox(indeksLightbox + arah);
+        }
+
+        document.addEventListener("keydown", (event) => {
+            const lightboxBuka = document.getElementById("lightboxOverlay").classList.contains("open");
+            const galeriBuka = document.getElementById("galeriModal").classList.contains("open");
+
+            if (lightboxBuka) {
+                if (event.key === "Escape") tutupLightbox();
+                if (event.key === "ArrowLeft") geserLightbox(-1);
+                if (event.key === "ArrowRight") geserLightbox(1);
+            } else if (galeriBuka && event.key === "Escape") {
+                tutupGaleriModal();
+            }
+        });
+
+        /* KALENDER PENDIDIKAN MANDIRI (TA 2026/2027) */
+        const kaldikBawaan = {
+            tahunAjaran: "2026/2027",
+            hariEfektifSemester: {
+                ganjil: { hari: 136, pekan: 23 },
+                genap: { hari: 123, pekan: 21 }
+            },
+            hariEfektifBulan: {
+                "2026-08": 24,
+                "2026-12": 18,
+                "2027-01": 24,
+                "2027-02": 23,
+                "2027-03": 14,
+                "2027-04": 25,
+                "2027-05": 21,
+                "2027-06": 17
+            },
+            agenda: [
+                { tanggal: "2026-08-17", judul: "HUT Republik Indonesia", kode: "LHB" },
+                { tanggal: "2026-08-25", judul: "Maulud Nabi Muhammad SAW", kode: "LHB" },
+                { tanggal: "2026-12-24", judul: "Cuti Bersama", kode: "CB" },
+                { tanggal: "2026-12-25", judul: "Hari Raya Natal", kode: "LHB" },
+                { tanggal: "2027-01-01", judul: "Tahun Baru Masehi", kode: "LHB" },
+                { tanggal: "2027-01-05", judul: "Isra' Mi'raj Nabi Muhammad SAW", kode: "LHB" },
+                { tanggal: "2027-02-06", judul: "Tahun Baru Imlek 2578", kode: "LHB" },
+                { tanggal: "2027-03-09", judul: "Hari Raya Nyepi Tahun Saka 1949", kode: "LHB" },
+                { tanggal: "2027-03-10", judul: "Hari Raya Idul Fitri 1448 H", kode: "LHB" },
+                { tanggal: "2027-03-11", judul: "Hari Raya Idul Fitri 1448 H", kode: "LHB" },
+                { tanggal: "2027-03-26", judul: "Wafat Isa Almasih", kode: "LHB" },
+                { tanggal: "2027-03-28", judul: "Hari Paskah", kode: "LHB" },
+                { tanggal: "2027-05-01", judul: "Hari Buruh Internasional", kode: "LHB" },
+                { tanggal: "2027-05-06", judul: "Kenaikan Isa Almasih", kode: "LHB" },
+                { tanggal: "2027-05-17", judul: "Hari Raya Idul Adha", kode: "LHB" },
+                { tanggal: "2027-05-20", judul: "Hari Raya Waisak 2571", kode: "LHB" },
+                { tanggal: "2027-06-01", judul: "Hari Lahir Pancasila", kode: "LHB" },
+                { tanggal: "2027-06-06", judul: "Tahun Baru Hijriyah 1449", kode: "LHB" }
+            ]
+        };
+
+        let dataKaldik = kaldikBawaan;
+        const tglAwal = new Date();
+        let tahunKaldik = tglAwal.getFullYear();
+        let bulanKaldik = tglAwal.getMonth();
+        let tanggalDipilih = null;
+
+        const BULAN_INDO = [
+            "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+            "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+        ];
+
+        const BULAN_SINGKAT = [
+            "Jan", "Feb", "Mar", "Apr", "Mei", "Jun",
+            "Jul", "Agu", "Sep", "Okt", "Nov", "Des"
+        ];
+
+        function buatISO(thn, blnIdx, tgl) {
+            return `${thn}-${String(blnIdx + 1).padStart(2, "0")}-${String(tgl).padStart(2, "0")}`;
+        }
+
+        function ambilAgendaHari(iso) {
+            return (dataKaldik.agenda || []).filter(item => item.tanggal === iso);
+        }
+
+        function gambarKalender() {
+            document.getElementById("kaldik-ta").textContent =
+                `Tahun ajaran ${dataKaldik.tahunAjaran || "2026/2027"}`;
+
+            document.getElementById("kaldik-bulan-label").textContent =
+                `${BULAN_INDO[bulanKaldik]} ${tahunKaldik}`;
+
+            const grid = document.getElementById("kaldik-grid");
+            grid.innerHTML = "";
+
+            const hariPertama = new Date(tahunKaldik, bulanKaldik, 1).getDay();
+            const offsetSenin = (hariPertama + 6) % 7;
+            const totalHari = new Date(tahunKaldik, bulanKaldik + 1, 0).getDate();
+
+            for (let i = 0; i < offsetSenin; i++) {
+                const cellKosong = document.createElement("div");
+                cellKosong.className = "kaldik-tgl empty";
+                grid.appendChild(cellKosong);
+            }
+
+            const kunciBulan = `${tahunKaldik}-${String(bulanKaldik + 1).padStart(2, "0")}`;
+
+            for (let tgl = 1; tgl <= totalHari; tgl++) {
+                const iso = buatISO(tahunKaldik, bulanKaldik, tgl);
+                const posisiMinggu = ((offsetSenin + tgl - 1) % 7) === 6;
+                const agendaTgl = ambilAgendaHari(iso);
+
+                const tombol = document.createElement("button");
+                tombol.type = "button";
+                tombol.className = "kaldik-tgl";
+                tombol.textContent = tgl;
+
+                if (agendaTgl.length > 0) {
+                    tombol.classList.add(`kode-${agendaTgl[0].kode}`);
+                    tombol.title = agendaTgl.map(a => `${a.kode}: ${a.judul}`).join(" | ");
+                } else if (posisiMinggu) {
+                    tombol.classList.add("kode-LU");
+                    tombol.title = "LU - Libur Umum (hari Minggu)";
+                }
+
+                if (tanggalDipilih === iso) {
+                    tombol.classList.add("selected");
+                }
+
+                tombol.onclick = () => {
+                    tanggalDipilih = iso;
+                    gambarKalender();
+                };
+
+                grid.appendChild(tombol);
+            }
+
+            const agendaBulan = (dataKaldik.agenda || [])
+                .filter(item => item.tanggal.startsWith(kunciBulan))
+                .sort((a, b) => a.tanggal.localeCompare(b.tanggal));
+
+            const daftarAgenda = document.getElementById("kaldik-agenda-list");
+            if (agendaBulan.length === 0) {
+                daftarAgenda.innerHTML = `<li class="kaldik-agenda-item">Belum ada agenda khusus tercatat pada bulan ini.</li>`;
+            } else {
+                daftarAgenda.innerHTML = agendaBulan.map(item => {
+                    const [, , hariStr] = item.tanggal.split("-");
+                    const aktif = tanggalDipilih === item.tanggal ? " active-item" : "";
+                    return `
+                        <li class="kaldik-agenda-item${aktif}">
+                            <span class="kaldik-agenda-tgl">${parseInt(hariStr, 10)} ${BULAN_SINGKAT[bulanKaldik]}</span> · ${item.judul}
+                        </li>
+                    `;
+                }).join("");
+            }
+
+            const efektifBln = dataKaldik.hariEfektifBulan && dataKaldik.hariEfektifBulan[kunciBulan] !== undefined
+                ? dataKaldik.hariEfektifBulan[kunciBulan]
+                : "-";
+            document.getElementById("kaldik-efektif-bln").textContent =
+                efektifBln === "-" ? "Hari efektif bulan ini: -" : `Hari efektif bulan ini: ${efektifBln} hari`;
+
+            const sem = dataKaldik.hariEfektifSemester || {};
+            document.getElementById("kaldik-sem-ganjil").innerHTML = sem.ganjil
+                ? `Semester Ganjil: <strong>${sem.ganjil.hari} hari</strong> / ${sem.ganjil.pekan} pekan`
+                : "Semester Ganjil: -";
+            document.getElementById("kaldik-sem-genap").innerHTML = sem.genap
+                ? `Semester Genap: <strong>${sem.genap.hari} hari</strong> / ${sem.genap.pekan} pekan`
+                : "Semester Genap: -";
+        }
+
+        function geserBulan(arah) {
+            bulanKaldik += arah;
+            if (bulanKaldik < 0) {
+                bulanKaldik = 11;
+                tahunKaldik -= 1;
+            } else if (bulanKaldik > 11) {
+                bulanKaldik = 0;
+                tahunKaldik += 1;
+            }
+            tanggalDipilih = null;
+            gambarKalender();
+        }
+
+        function lompatHariIni() {
+            const skrg = new Date();
+            tahunKaldik = skrg.getFullYear();
+            bulanKaldik = skrg.getMonth();
+            tanggalDipilih = buatISO(tahunKaldik, bulanKaldik, skrg.getDate());
+            gambarKalender();
+        }
+
+        async function muatKalenderSekolah() {
+            try {
+                const respon = await fetch("./data/kalender.json");
+                if (respon.ok) {
+                    const hasil = await respon.json();
+                    dataKaldik = { ...kaldikBawaan, ...hasil };
+                }
+            } catch (_) {
+                // Memakai kaldikBawaan saat dijalankan offline lewat file:// atau jika JSON belum ada
+            }
+            gambarKalender();
+        }
+
+        muatKalenderSekolah();
+    </script>
+
+</body>
+</html>
