@@ -2,7 +2,8 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0b1120">
     <title>UPT SD Negeri Kaligede 2 Senori - Profil Sekolah</title>
     <!-- Memuat Font Inter & Lucide Icons agar selaras dengan efek Glassmorphism -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,6 +26,11 @@
             padding: 0;
             box-sizing: border-box;
             font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -93,7 +99,7 @@
             margin: 0 auto;
         }
 
-        /* SIDEBAR GLASSMORPHISM MELAYANG */
+        /* SIDEBAR GLASSMORPHISM MELAYANG (DESKTOP) */
         .glass-sidebar {
             position: sticky;
             top: 20px;
@@ -347,6 +353,15 @@
             color: var(--text-muted);
         }
 
+        /* NAVIGASI BAWAH KHUSUS SMARTPHONE (SEMBUNYI DI DESKTOP) */
+        .mobile-bottom-nav {
+            display: none;
+        }
+
+        .mobile-drawer-overlay {
+            display: none;
+        }
+
         /* KONTEN UTAMA DI SEBELAH KANAN */
         .content-wrapper {
             flex: 1;
@@ -372,15 +387,33 @@
             gap: 12px;
         }
 
+        .header-brand-mobile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-logo-mobile {
+            display: none;
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 2px;
+            flex-shrink: 0;
+        }
+
         .top-glass-header h1 {
-            font-size: 1.3rem;
+            font-size: clamp(1.05rem, 2.2vw, 1.35rem);
             font-weight: 700;
             color: #ffffff;
-            letter-spacing: 0.3px;
+            letter-spacing: 0.2px;
+            line-height: 1.25;
         }
 
         .top-glass-header p {
-            font-size: 0.82rem;
+            font-size: clamp(0.75rem, 1.5vw, 0.84rem);
             color: var(--secondary);
         }
 
@@ -431,6 +464,7 @@
             border: 1px solid rgba(255, 255, 255, 0.22);
             box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
             background-color: #0f172a;
+            touch-action: pan-y;
         }
 
         .hero-slider-track {
@@ -456,12 +490,13 @@
 
         .slide-caption {
             color: #ffffff;
-            font-size: 1.2rem;
+            font-size: clamp(0.98rem, 2vw, 1.22rem);
             font-weight: 700;
             margin-bottom: 126px;
             max-width: 750px;
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
             padding-left: 15px;
+            line-height: 1.4;
         }
 
         .slider-btn {
@@ -469,15 +504,15 @@
             top: 40%;
             transform: translateY(-50%);
             z-index: 3;
-            width: 44px;
-            height: 44px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
             border: 1px solid rgba(255, 255, 255, 0.35);
             background: rgba(15, 23, 42, 0.55);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             color: #ffffff;
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -492,8 +527,8 @@
             transform: translateY(-50%) scale(1.06);
         }
 
-        .prev-btn { left: 16px; }
-        .next-btn { right: 16px; }
+        .prev-btn { left: 14px; }
+        .next-btn { right: 14px; }
 
         /* Kotak Statistik Melayang Glassmorphism */
         .hero-stats {
@@ -503,7 +538,7 @@
             transform: translateX(-50%);
             z-index: 2;
             width: 92%;
-            background: rgba(15, 23, 42, 0.65);
+            background: rgba(15, 23, 42, 0.72);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border: 1px solid rgba(255, 255, 255, 0.2);
@@ -527,21 +562,21 @@
         .stat-box:last-child { border-right: none; }
 
         .stat-icon {
-            width: 46px;
-            height: 46px;
+            width: 44px;
+            height: 44px;
             background: linear-gradient(135deg, #fbbf24, #f59e0b);
             border-radius: 50%;
             flex-shrink: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
         }
 
-        .stat-info h4 { font-size: 1.5rem; line-height: 1.1; margin: 0; color: #ffffff; }
-        .stat-info strong { font-size: 0.9rem; display: block; color: #f8fafc; }
-        .stat-info span { font-size: 0.75rem; color: #cbd5e1; }
+        .stat-info h4 { font-size: 1.4rem; line-height: 1.1; margin: 0; color: #ffffff; }
+        .stat-info strong { font-size: 0.88rem; display: block; color: #f8fafc; }
+        .stat-info span { font-size: 0.74rem; color: #cbd5e1; display: block; }
 
         /* Indikator Bar Horizontal di Bawah Hero Slider */
         .hero-indicators {
@@ -556,7 +591,7 @@
         }
 
         .hero-indicator-btn {
-            width: 34px;
+            width: 30px;
             height: 4px;
             border: none;
             border-radius: 999px;
@@ -567,7 +602,7 @@
         }
 
         .hero-indicator-btn.active {
-            width: 52px;
+            width: 48px;
             background: var(--accent);
         }
 
@@ -575,7 +610,7 @@
             background: linear-gradient(135deg, #fbbf24, #f59e0b);
             color: #0f172a;
             border: none;
-            padding: 10px 24px;
+            padding: 11px 24px;
             font-size: 0.95rem;
             font-weight: 700;
             border-radius: 12px;
@@ -666,7 +701,7 @@
         .btn-selengkapnya {
             background: none;
             border: none;
-            padding: 0;
+            padding: 4px 0;
             color: #fbbf24;
             text-decoration: underline;
             font-size: 0.9rem;
@@ -702,22 +737,24 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
             margin-bottom: 1rem;
         }
 
         .section-header-row h3 {
             color: #ffffff;
-            font-size: 1.25rem;
+            font-size: clamp(1.08rem, 2.2vw, 1.25rem);
         }
 
         .link-lihat-semua {
             background: none;
             border: none;
             color: #fbbf24;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 600;
             text-decoration: underline;
             cursor: pointer;
+            white-space: nowrap;
         }
 
         .ptk-carousel-wrapper {
@@ -730,13 +767,15 @@
             gap: 1rem;
             overflow-x: auto;
             scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scroll-snap-type: x mandatory;
             padding-bottom: 10px;
             scrollbar-width: thin;
             scrollbar-color: rgba(255, 255, 255, 0.25) rgba(255, 255, 255, 0.05);
         }
 
         .ptk-scroll-row::-webkit-scrollbar {
-            height: 7px;
+            height: 6px;
         }
 
         .ptk-scroll-row::-webkit-scrollbar-track {
@@ -751,6 +790,7 @@
 
         .ptk-card {
             flex: 0 0 185px;
+            scroll-snap-align: start;
             background: var(--glass-bg);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
@@ -1151,9 +1191,13 @@
         /* Grid & Kartu Glassmorphism */
         .grid-3 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
             gap: 1.5rem;
             margin-top: 1.5rem;
+        }
+
+        .span-2-desktop {
+            grid-column: span 2;
         }
 
         .card {
@@ -1206,10 +1250,16 @@
         }
 
         /* Tabel Profil Kaca */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 14px;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 1rem;
+            margin-top: 0.75rem;
             background: rgba(15, 23, 42, 0.35);
             border-radius: 14px;
             overflow: hidden;
@@ -1232,7 +1282,7 @@
         /* Galeri / Kegiatan */
         .kegiatan-img {
             width: 100%;
-            height: 175px;
+            height: 185px;
             background-color: rgba(56, 189, 248, 0.15);
             border-radius: 14px;
             margin-bottom: 1rem;
@@ -1272,10 +1322,10 @@
             position: fixed;
             inset: 0;
             z-index: 2000;
-            background: rgba(9, 13, 22, 0.8);
+            background: rgba(9, 13, 22, 0.85);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            padding: 20px;
+            padding: 16px;
             overflow-y: auto;
         }
 
@@ -1286,12 +1336,12 @@
         }
 
         .galeri-modal-box {
-            background: rgba(15, 23, 42, 0.9);
+            background: rgba(15, 23, 42, 0.94);
             backdrop-filter: blur(22px);
             border: 1px solid rgba(255, 255, 255, 0.22);
             width: 100%;
             max-width: 920px;
-            max-height: 90vh;
+            max-height: 88vh;
             border-radius: 24px;
             overflow: hidden;
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
@@ -1304,7 +1354,7 @@
             background: rgba(255, 255, 255, 0.06);
             border-bottom: 1px solid rgba(255, 255, 255, 0.14);
             color: #ffffff;
-            padding: 1.1rem 1.5rem;
+            padding: 1rem 1.25rem;
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
@@ -1312,13 +1362,13 @@
         }
 
         .galeri-modal-header h3 {
-            font-size: 1.15rem;
+            font-size: 1.08rem;
             line-height: 1.35;
             margin-bottom: 2px;
         }
 
         .galeri-modal-header p {
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             color: #7dd3fc;
         }
 
@@ -1344,8 +1394,9 @@
         }
 
         .galeri-modal-body {
-            padding: 1.5rem;
+            padding: 1.25rem;
             overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         .galeri-grid {
@@ -1403,8 +1454,8 @@
             position: fixed;
             inset: 0;
             z-index: 3000;
-            background: rgba(0, 0, 0, 0.92);
-            padding: 20px;
+            background: rgba(0, 0, 0, 0.94);
+            padding: 16px;
             align-items: center;
             justify-content: center;
         }
@@ -1415,7 +1466,7 @@
 
         .lightbox-content {
             position: relative;
-            max-width: 92vw;
+            max-width: 94vw;
             max-height: 90vh;
             display: flex;
             flex-direction: column;
@@ -1424,8 +1475,8 @@
         }
 
         .lightbox-content img {
-            max-width: 90vw;
-            max-height: 78vh;
+            max-width: 92vw;
+            max-height: 76vh;
             width: auto;
             height: auto;
             object-fit: contain;
@@ -1435,31 +1486,33 @@
 
         .lightbox-caption {
             color: #f8fafc;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             text-align: center;
+            padding: 0 12px;
         }
 
         .lightbox-close,
         .lightbox-nav {
             position: fixed;
-            width: 44px;
-            height: 44px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
             border: 1px solid rgba(255, 255, 255, 0.35);
-            background: rgba(255, 255, 255, 0.14);
+            background: rgba(15, 23, 42, 0.75);
             backdrop-filter: blur(8px);
             color: #ffffff;
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
+            z-index: 3010;
         }
 
-        .lightbox-close { top: 18px; right: 22px; }
+        .lightbox-close { top: 16px; right: 16px; }
         .lightbox-nav { top: 50%; transform: translateY(-50%); }
-        .lightbox-prev { left: 18px; }
-        .lightbox-next { right: 18px; }
+        .lightbox-prev { left: 12px; }
+        .lightbox-next { right: 12px; }
 
         .lightbox-close:hover,
         .lightbox-nav:hover {
@@ -1483,11 +1536,11 @@
         .form-group input,
         .form-group textarea {
             width: 100%;
-            padding: 11px 14px;
+            padding: 12px 14px;
             background: rgba(255, 255, 255, 0.07);
             border: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: 12px;
-            font-size: 0.95rem;
+            font-size: 16px; /* Mencegah auto-zoom di iOS Safari */
             color: #ffffff;
             outline: none;
             transition: border-color 0.2s, background 0.2s;
@@ -1518,8 +1571,13 @@
             font-size: 0.88rem;
         }
 
-        /* RESPONSIF */
-        @media (max-width: 992px) {
+        /* =========================================================
+           RESPONSIF TABLET & SMARTPHONE (ADAPTIF)
+           ========================================================= */
+        @media (max-width: 1024px) {
+            .span-2-desktop {
+                grid-column: auto;
+            }
             .ptk-grid-all {
                 grid-template-columns: repeat(3, minmax(0, 1fr));
             }
@@ -1530,92 +1588,383 @@
 
         @media (max-width: 768px) {
             body {
-                padding: 12px;
+                padding: 12px 12px calc(86px + env(safe-area-inset-bottom)) 12px;
             }
+
+            .orb-1, .orb-2, .orb-3 {
+                width: 200px;
+                height: 200px;
+            }
+
             .app-shell {
                 flex-direction: column;
-                gap: 16px;
+                gap: 14px;
             }
+
+            /* Sembunyikan sidebar desktop di HP, gantikan dengan Bottom Nav + Drawer */
             .glass-sidebar {
-                position: relative;
-                top: 0;
-                width: 100% !important;
-                min-height: auto;
-                border-radius: 24px;
-                padding: 12px 14px;
-            }
-            .sidebar-toggle-btn,
-            .sidebar-search,
-            .sidebar-divider,
-            .sidebar-bottom-card {
                 display: none;
             }
-            .sidebar-brand {
-                border-bottom: none;
-                margin-bottom: 10px;
-                padding-bottom: 4px;
+
+            .quick-sidebar-btn {
+                display: none;
             }
-            .sidebar-label {
-                opacity: 1 !important;
-                transform: none !important;
-                pointer-events: auto !important;
+
+            .header-logo-mobile {
+                display: block;
             }
-            .sidebar-nav {
-                flex-direction: row;
-                overflow-x: auto;
-                padding-bottom: 4px;
+
+            .top-glass-header {
+                padding: 12px 16px;
+                border-radius: 20px;
+                margin-bottom: 16px;
             }
-            .nav-btn {
-                width: auto;
-                white-space: nowrap;
-                padding: 0 12px;
-                height: 38px;
-                border-radius: 12px;
+
+            /* Bottom Navigation Bar Khusus Smartphone */
+            .mobile-bottom-nav {
+                position: fixed;
+                bottom: calc(10px + env(safe-area-inset-bottom));
+                left: 12px;
+                right: 12px;
+                z-index: 1200;
+                background: rgba(15, 23, 42, 0.85);
+                backdrop-filter: blur(22px);
+                -webkit-backdrop-filter: blur(22px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+                border-radius: 22px;
+                padding: 6px 6px;
+                display: grid;
+                grid-template-columns: repeat(6, 1fr);
+                gap: 2px;
             }
-            .hero-slider { height: 575px; }
-            .hero-stats {
-                bottom: 30px;
-                grid-template-columns: 1fr;
+
+            .mob-nav-item {
+                background: transparent;
+                border: none;
+                border-radius: 14px;
+                color: #94a3b8;
+                padding: 7px 2px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 3px;
+                font-size: 0.66rem;
+                font-weight: 500;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            }
+
+            .mob-nav-item svg {
+                width: 19px;
+                height: 19px;
+            }
+
+            .mob-nav-item.active {
+                background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(255, 255, 255, 0.08));
+                color: #ffffff;
+                font-weight: 600;
+            }
+
+            .mob-nav-item.active svg {
+                color: #38bdf8;
+            }
+
+            /* Drawer Menu Lainnya di Smartphone */
+            .mobile-drawer-overlay {
+                display: none;
+                position: fixed;
+                inset: 0;
+                z-index: 1500;
+                background: rgba(9, 13, 22, 0.72);
+                backdrop-filter: blur(6px);
+                -webkit-backdrop-filter: blur(6px);
+                align-items: flex-end;
+                justify-content: center;
+            }
+
+            .mobile-drawer-overlay.open {
+                display: flex;
+            }
+
+            .mobile-drawer-sheet {
+                width: 100%;
+                max-width: 540px;
+                background: rgba(15, 23, 42, 0.96);
+                border-top: 1px solid rgba(255, 255, 255, 0.22);
+                border-radius: 26px 26px 0 0;
+                padding: 16px 18px calc(24px + env(safe-area-inset-bottom)) 18px;
+                box-shadow: 0 -15px 40px rgba(0, 0, 0, 0.6);
+                animation: slideUpSheet 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+
+            @keyframes slideUpSheet {
+                from { transform: translateY(100%); }
+                to { transform: translateY(0); }
+            }
+
+            .drawer-handle {
+                width: 42px;
+                height: 4px;
+                border-radius: 999px;
+                background: rgba(255, 255, 255, 0.28);
+                margin: 0 auto 14px auto;
+            }
+
+            .drawer-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 14px;
+            }
+
+            .drawer-header h3 {
+                font-size: 1rem;
+                color: #ffffff;
+            }
+
+            .drawer-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
                 gap: 10px;
+                margin-bottom: 14px;
             }
+
+            .drawer-card-btn {
+                background: rgba(255, 255, 255, 0.07);
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                border-radius: 16px;
+                padding: 12px;
+                color: #f8fafc;
+                text-align: left;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-size: 0.85rem;
+                font-weight: 600;
+                cursor: pointer;
+            }
+
+            .drawer-card-btn:active {
+                background: rgba(56, 189, 248, 0.2);
+            }
+
+            /* Hero Slider Adaptif Smartphone */
+            .hero-slider {
+                height: auto;
+                min-height: 470px;
+                border-radius: 20px;
+                margin-bottom: 1.5rem;
+            }
+
+            .slide-item {
+                min-height: 470px;
+                padding: 18px 16px;
+                background-position: center 20%;
+                box-shadow: inset 0 -290px 160px -20px rgba(9, 13, 22, 0.94);
+            }
+
+            .slide-caption {
+                margin-bottom: 225px;
+                padding-left: 4px;
+                font-size: 0.98rem;
+            }
+
+            .slider-btn {
+                top: 26%;
+                width: 36px;
+                height: 36px;
+                font-size: 1rem;
+            }
+
+            .prev-btn { left: 10px; }
+            .next-btn { right: 10px; }
+
+            .hero-stats {
+                bottom: 26px;
+                width: 92%;
+                grid-template-columns: 1fr;
+                gap: 8px;
+                padding: 12px 14px;
+                border-radius: 16px;
+            }
+
             .stat-box {
                 border-right: none;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-                padding-bottom: 8px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+                padding: 0 0 8px 4px;
                 justify-content: flex-start;
-                padding-left: 20px;
+                gap: 12px;
             }
-            .stat-box:last-child { border-bottom: none; padding-bottom: 0; }
-            .slide-caption { margin-bottom: 245px; font-size: 1rem; }
 
+            .stat-box:last-child {
+                border-bottom: none;
+                padding-bottom: 0;
+            }
+
+            .stat-icon {
+                width: 38px;
+                height: 38px;
+                font-size: 1.1rem;
+            }
+
+            .stat-info h4 {
+                font-size: 1.15rem;
+                display: inline-block;
+                margin-right: 6px;
+            }
+
+            .stat-info strong {
+                font-size: 0.86rem;
+                display: inline-block;
+            }
+
+            .stat-info span {
+                font-size: 0.72rem;
+            }
+
+            /* Sambutan Kepala Sekolah di HP */
             .sambutan-box {
                 flex-direction: column;
                 align-items: center;
-                text-align: left;
                 padding: 1.25rem;
+                gap: 1.25rem;
+                border-radius: 20px;
             }
+
             .foto-kepsek-wrap {
-                width: 100%;
-                max-width: 240px;
-                min-height: 200px;
+                width: 170px;
+                min-height: 180px;
             }
+
+            .sambutan-content h3 {
+                font-size: 1.15rem;
+            }
+
+            .sambutan-text {
+                font-size: 0.9rem;
+            }
+
+            /* PTK Carousel & Grid di HP */
             .ptk-card {
-                flex: 0 0 165px;
+                flex: 0 0 155px;
             }
+
+            .ptk-photo {
+                min-height: 150px;
+            }
+
+            .ptk-nav-btn {
+                width: 32px;
+                height: 32px;
+                top: 80px;
+            }
+
             .ptk-grid-all {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.75rem;
             }
+
             .ptk-grid-all .ptk-card {
                 flex: unset;
             }
+
+            /* Grid Umum & Kartu */
+            .grid-3 {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+
+            .card {
+                padding: 1.2rem;
+                border-radius: 20px;
+            }
+
+            /* Tabel Identitas di HP */
+            th, td {
+                padding: 10px 10px;
+                font-size: 0.86rem;
+            }
+
+            th {
+                width: 36%;
+            }
+
+            /* Kalender Pendidikan di HP */
+            .kaldik-box, .kaldik-card {
+                padding: 1rem;
+                border-radius: 20px;
+            }
+
+            .kaldik-bulan-label {
+                min-width: 120px;
+                font-size: 0.96rem;
+            }
+
+            .kaldik-hari-header, .kaldik-tanggal-grid {
+                gap: 4px;
+            }
+
+            .kaldik-tgl {
+                font-size: 0.82rem;
+                border-radius: 8px;
+            }
+
             .kaldik-legend {
                 grid-template-columns: 1fr;
+                font-size: 0.75rem;
             }
+
+            /* Galeri Modal di HP */
+            .galeri-modal {
+                padding: 10px;
+            }
+
             .galeri-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.75rem;
             }
+
             .galeri-item img {
-                height: 160px;
+                height: 145px;
+            }
+        }
+
+        /* Smartphone Sangat Kecil (< 380px) */
+        @media (max-width: 380px) {
+            .mob-nav-item {
+                font-size: 0.6rem;
+            }
+            .mob-nav-item svg {
+                width: 17px;
+                height: 17px;
+            }
+            .ptk-card {
+                flex: 0 0 142px;
+            }
+        }
+
+        /* Smartphone Mode Lanskap / Horizontal */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .hero-slider, .slide-item {
+                min-height: 340px;
+            }
+            .hero-stats {
+                grid-template-columns: repeat(3, 1fr);
+                bottom: 24px;
+            }
+            .stat-box {
+                border-bottom: none;
+                border-right: 1px solid rgba(255, 255, 255, 0.16);
+                padding-bottom: 0;
+            }
+            .stat-box:last-child {
+                border-right: none;
+            }
+            .slide-caption {
+                margin-bottom: 105px;
             }
         }
     </style>
@@ -1629,7 +1978,7 @@
 
     <div class="app-shell">
 
-        <!-- SIDEBAR MELAYANG GLASSMORPHISM -->
+        <!-- SIDEBAR MELAYANG GLASSMORPHISM (DESKTOP) -->
         <aside id="glassSidebar" class="glass-sidebar">
             <!-- Tombol Expand / Collapse di Pojok Kanan Atas Sidebar -->
             <button type="button" id="toggleSidebarBtn" class="sidebar-toggle-btn" aria-label="Perlebar atau perkecil sidebar" title="Toggle Sidebar (Tombol [)">
@@ -1730,9 +2079,12 @@
 
             <!-- Header Kaca Atas -->
             <header class="top-glass-header">
-                <div>
-                    <h1>UPT SD Negeri Kaligede 2 Senori</h1>
-                    <p>Semangat, Mandiri, Religius, Loyalitas, Energik</p>
+                <div class="header-brand-mobile">
+                    <img src="gambar/logo.png" alt="Logo UPT SD Negeri Kaligede 2 Senori" class="header-logo-mobile">
+                    <div>
+                        <h1>UPT SD Negeri Kaligede 2 Senori</h1>
+                        <p>Semangat, Mandiri, Religius, Loyalitas, Energik</p>
+                    </div>
                 </div>
                 <button type="button" id="quickToggleBtn" class="quick-sidebar-btn">
                     <i data-lucide="panel-left" width="16" height="16" style="color: #38bdf8;"></i>
@@ -1745,7 +2097,7 @@
 
                 <!-- HALAMAN 1: BERANDA -->
                 <section id="beranda" class="page-section active">
-                    <div class="hero-slider">
+                    <div class="hero-slider" id="heroSlider">
                         <div class="hero-slider-track" id="heroTrack">
                             <div class="slide-item" style="background-image: url('gambar/banner.jpg');">
                                 <div class="slide-caption">
@@ -1965,7 +2317,7 @@
                 <section id="semua-ptk" class="page-section">
                     <div class="ptk-all-top">
                         <h2>Pendidik &amp; Tendik</h2>
-                        <button type="button" class="btn-kembali" onclick="bukaHalaman('beranda', document.querySelector('.nav-btn[data-target=beranda]'))">← Kembali ke Beranda</button>
+                        <button type="button" class="btn-kembali" onclick="bukaHalaman('beranda')">← Kembali ke Beranda</button>
                     </div>
 
                     <div class="ptk-category-title">Pendidik</div>
@@ -2148,28 +2500,30 @@
                 <section id="profil" class="page-section">
                     <div class="card" style="margin-bottom: 1.5rem;">
                         <h3>Identitas Sekolah</h3>
-                        <table>
-                            <tr>
-                                <th>Nama Sekolah</th>
-                                <td>UPT SD Negeri Kaligede 2 Senori</td>
-                            </tr>
-                            <tr>
-                                <th>NPSN</th>
-                                <td>20505650</td>
-                            </tr>
-                            <tr>
-                                <th>Status</th>
-                                <td>Negeri</td>
-                            </tr>
-                            <tr>
-                                <th>Alamat</th>
-                                <td>Jl. Kedewan No. 70, Desa Kaligede, Kec. Senori, Kab. Tuban 62365</td>
-                            </tr>
-                            <tr>
-                                <th>Kurikulum</th>
-                                <td>Kurikulum Merdeka</td>
-                            </tr>
-                        </table>
+                        <div class="table-responsive">
+                            <table>
+                                <tr>
+                                    <th>Nama Sekolah</th>
+                                    <td>UPT SD Negeri Kaligede 2 Senori</td>
+                                </tr>
+                                <tr>
+                                    <th>NPSN</th>
+                                    <td>20505650</td>
+                                </tr>
+                                <tr>
+                                    <th>Status</th>
+                                    <td>Negeri</td>
+                                </tr>
+                                <tr>
+                                    <th>Alamat</th>
+                                    <td>Jl. Kedewan No. 70, Desa Kaligede, Kec. Senori, Kab. Tuban 62365</td>
+                                </tr>
+                                <tr>
+                                    <th>Kurikulum</th>
+                                    <td>Kurikulum Merdeka</td>
+                                </tr>
+                            </table>
+                        </div>
                     </div>
 
                     <div class="grid-3">
@@ -2177,10 +2531,10 @@
                             <h3>Visi Sekolah</h3>
                             <p>"Terwujudnya Siswa yang Religius, Terampil, Berahklak Mulia, Berprestasi dan Peduli Lingkungan."</p>
                         </div>
-                        <div class="card" style="grid-column: span 2;">
+                        <div class="card span-2-desktop">
                             <h3>Misi Sekolah</h3>
-                            <ul style="margin-left: 1.2rem;">
-                                <li>Meningkatkan keimanan, ketaqwaan terhadap Tuhan Yang Maha Esa dan berakhlak mulia</li>
+                            <ul style="margin-left: 1.2rem; display: flex; flex-direction: column; gap: 6px;">
+                                <li>Meningkatkan keimanan, ketaqwaan terhadap Tuhan Yang Maha Esa dan berakhlak mulia.</li>
                                 <li>Melaksanakan pembelajaran aktif, inovatif, kreatif, dan efektif di bidang akademik dan non akademik.</li>
                                 <li>Mewujudkan suasana sekolah yang menjunjung tinggi nilai budaya lokal dan nasional.</li>
                                 <li>Membina kemandirian peserta didik melalui kegiatan pembiasaan dan pengembangan diri yang terencana dan berkesinambungan.</li>
@@ -2193,8 +2547,8 @@
 
                 <!-- HALAMAN 3: KEGIATAN -->
                 <section id="kegiatan" class="page-section">
-                    <h2 style="color: #ffffff; margin-bottom: 0.4rem;">Berita & Kegiatan Sekolah</h2>
-                    <p style="color: var(--secondary); margin-bottom: 1.5rem;">Klik salah satu kartu kegiatan untuk melihat koleksi foto dokumentasi.</p>
+                    <h2 style="color: #ffffff; margin-bottom: 0.4rem; font-size: clamp(1.25rem, 2.5vw, 1.5rem);">Berita & Kegiatan Sekolah</h2>
+                    <p style="color: var(--secondary); margin-bottom: 1.5rem; font-size: 0.9rem;">Ketuk salah satu kartu kegiatan untuk melihat koleksi foto dokumentasi.</p>
 
                     <div class="grid-3">
                         <div class="card kegiatan-card" role="button" tabindex="0" onclick="bukaGaleriKegiatan('prestasi-2026')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); bukaGaleriKegiatan('prestasi-2026'); }">
@@ -2241,7 +2595,7 @@ Hari ini bukan sekadar garis akhir dari enam tahun perjalanan belajar di bangku 
                             <p><strong>Email:</strong><br>sdnkaligede02@gmail.com</p>
                         </div>
 
-                        <div class="card" style="grid-column: span 2;">
+                        <div class="card span-2-desktop">
                             <h3>Kirim Pesan / Pertanyaan</h3>
                             <form onsubmit="kirimPesan(event)">
                                 <div class="form-group">
@@ -2274,13 +2628,74 @@ Hari ini bukan sekadar garis akhir dari enam tahun perjalanan belajar di bangku 
         </div>
     </div>
 
+    <!-- NAVIGASI BAWAH KHUSUS SMARTPHONE -->
+    <nav class="mobile-bottom-nav" aria-label="Navigasi Utama Smartphone">
+        <button type="button" class="mob-nav-item active" data-target="beranda" onclick="bukaHalaman('beranda')">
+            <i data-lucide="home"></i>
+            <span>Beranda</span>
+        </button>
+        <button type="button" class="mob-nav-item" data-target="profil" onclick="bukaHalaman('profil')">
+            <i data-lucide="school"></i>
+            <span>Profil</span>
+        </button>
+        <button type="button" class="mob-nav-item" data-target="kalender" onclick="bukaHalaman('kalender')">
+            <i data-lucide="calendar-days"></i>
+            <span>Kalender</span>
+        </button>
+        <button type="button" class="mob-nav-item" data-target="kegiatan" onclick="bukaHalaman('kegiatan')">
+            <i data-lucide="images"></i>
+            <span>Kegiatan</span>
+        </button>
+        <button type="button" class="mob-nav-item" data-target="kontak" onclick="bukaHalaman('kontak')">
+            <i data-lucide="mail"></i>
+            <span>Kontak</span>
+        </button>
+        <button type="button" class="mob-nav-item" id="mobMenuMoreBtn" onclick="bukaMobileDrawer()">
+            <i data-lucide="layout-grid"></i>
+            <span>Lainnya</span>
+        </button>
+    </nav>
+
+    <!-- DRAWER MENU TAMBAHAN SMARTPHONE -->
+    <div id="mobileDrawerOverlay" class="mobile-drawer-overlay" onclick="tutupMobileDrawerBackdrop(event)">
+        <div class="mobile-drawer-sheet">
+            <div class="drawer-handle"></div>
+            <div class="drawer-header">
+                <h3>Akses Cepat Sekolah</h3>
+                <button type="button" class="galeri-close-btn" onclick="tutupMobileDrawer()" aria-label="Tutup menu">✕</button>
+            </div>
+            <div class="drawer-grid">
+                <button type="button" class="drawer-card-btn" onclick="bukaHalaman('semua-ptk'); tutupMobileDrawer();">
+                    <span class="dot-indicator dot-sky" style="margin-left:0;"></span>
+                    <span>Data PTK (11)</span>
+                </button>
+                <button type="button" class="drawer-card-btn" onclick="bukaHalaman('kegiatan'); tutupMobileDrawer(); bukaGaleriKegiatan('prestasi-2026');">
+                    <span class="dot-indicator dot-amber" style="margin-left:0;"></span>
+                    <span>Prestasi 2026</span>
+                </button>
+                <button type="button" class="drawer-card-btn" onclick="bukaHalaman('profil'); tutupMobileDrawer();">
+                    <span class="dot-indicator dot-emerald" style="margin-left:0;"></span>
+                    <span>Visi &amp; Misi</span>
+                </button>
+                <button type="button" class="drawer-card-btn" onclick="bukaHalaman('kalender'); tutupMobileDrawer();">
+                    <i data-lucide="calendar" width="16" height="16" style="color: #38bdf8;"></i>
+                    <span>Kaldik 2026/2027</span>
+                </button>
+            </div>
+            <div class="sidebar-bottom-card" style="margin-bottom: 0;">
+                <h4>NPSN: 20505650 · Akreditasi A</h4>
+                <p>UPT SD Negeri Kaligede 2 Senori · Kurikulum Merdeka</p>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL GALERI FOTO KEGIATAN -->
     <div id="galeriModal" class="galeri-modal" onclick="tutupGaleriJikaBackdrop(event)">
         <div class="galeri-modal-box">
             <div class="galeri-modal-header">
                 <div>
                     <h3 id="galeriJudul">Galeri Kegiatan</h3>
-                    <p id="galeriSubjudul">Klik foto untuk memperbesar</p>
+                    <p id="galeriSubjudul">Ketuk foto untuk memperbesar</p>
                 </div>
                 <button type="button" class="galeri-close-btn" onclick="tutupGaleriModal()" aria-label="Tutup galeri">✕</button>
             </div>
@@ -2304,12 +2719,12 @@ Hari ini bukan sekadar garis akhir dari enam tahun perjalanan belajar di bangku 
         <button type="button" class="lightbox-nav lightbox-next" onclick="geserLightbox(1)" aria-label="Foto berikutnya">&#10095;</button>
     </div>
 
-    <!-- JAVASCRIPT NAVIGASI, SIDEBAR GLASSMORPHISM, SLIDER, GALERI & KALENDER -->
+    <!-- JAVASCRIPT NAVIGASI, SIDEBAR GLASSMORPHISM, SWIPE MOBILE, SLIDER, GALERI & KALENDER -->
     <script>
         /* Inisialisasi Ikon Lucide */
         lucide.createIcons();
 
-        /* Kontrol Expand / Collapse Floating Glass Sidebar */
+        /* Kontrol Expand / Collapse Floating Glass Sidebar (Desktop) */
         const glassSidebar = document.getElementById('glassSidebar');
         const toggleSidebarBtn = document.getElementById('toggleSidebarBtn');
         const quickToggleBtn = document.getElementById('quickToggleBtn');
@@ -2323,7 +2738,9 @@ Hari ini bukan sekadar garis akhir dari enam tahun perjalanan belajar di bangku 
             }
         }
 
-        toggleSidebarBtn.addEventListener('click', toggleGlassSidebar);
+        if (toggleSidebarBtn) {
+            toggleSidebarBtn.addEventListener('click', toggleGlassSidebar);
+        }
         if (quickToggleBtn) {
             quickToggleBtn.addEventListener('click', toggleGlassSidebar);
         }
@@ -2344,29 +2761,60 @@ Hari ini bukan sekadar garis akhir dari enam tahun perjalanan belajar di bangku 
             });
         }
 
-        /* Navigasi Halaman */
+        /* Kontrol Drawer Menu Smartphone */
+        function bukaMobileDrawer() {
+            document.getElementById('mobileDrawerOverlay').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function tutupMobileDrawer() {
+            document.getElementById('mobileDrawerOverlay').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function tutupMobileDrawerBackdrop(event) {
+            if (event.target.id === 'mobileDrawerOverlay') {
+                tutupMobileDrawer();
+            }
+        }
+
+        /* Navigasi Halaman (Sinkron Desktop Sidebar & Smartphone Bottom Nav) */
         function bukaHalaman(idHalaman, tombolAktif) {
             const semuaHalaman = document.querySelectorAll('.page-section');
             semuaHalaman.forEach(halaman => halaman.classList.remove('active'));
 
-            const semuaTombol = document.querySelectorAll('.nav-btn');
-            semuaTombol.forEach(btn => btn.classList.remove('active'));
+            const semuaTombolDesktop = document.querySelectorAll('.nav-btn');
+            semuaTombolDesktop.forEach(btn => btn.classList.remove('active'));
+
+            const semuaTombolMobile = document.querySelectorAll('.mob-nav-item');
+            semuaTombolMobile.forEach(btn => btn.classList.remove('active'));
 
             const targetSection = document.getElementById(idHalaman);
             if (targetSection) {
                 targetSection.classList.add('active');
             }
 
-            if (tombolAktif) {
+            // Aktifkan tombol desktop
+            if (tombolAktif && tombolAktif.classList.contains('nav-btn')) {
                 tombolAktif.classList.add('active');
             } else {
                 const autoBtn = document.querySelector(`.nav-btn[data-target="${idHalaman}"]`);
                 if (autoBtn) autoBtn.classList.add('active');
             }
+
+            // Aktifkan tombol mobile bottom bar
+            const autoMobBtn = document.querySelector(`.mob-nav-item[data-target="${idHalaman}"]`);
+            if (autoMobBtn) {
+                autoMobBtn.classList.add('active');
+            } else if (idHalaman === 'semua-ptk') {
+                document.getElementById('mobMenuMoreBtn')?.classList.add('active');
+            }
+
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        /* Hero Slider */
+        /* Hero Slider + Dukungan Touch Swipe untuk Smartphone */
+        const heroSliderEl = document.getElementById('heroSlider');
         const heroTrack = document.getElementById('heroTrack');
         const heroSlides = Array.from(heroTrack.querySelectorAll('.slide-item'));
         const heroIndicators = document.getElementById('heroIndicators');
@@ -2401,6 +2849,21 @@ Hari ini bukan sekadar garis akhir dari enam tahun perjalanan belajar di bangku 
             keSlide(indeksSlide + arah);
         }
 
+        // Gesture swipe jari di layar sentuh
+        let touchStartX = 0;
+        let touchEndX = 0;
+        heroSliderEl.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        heroSliderEl.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const selisih = touchStartX - touchEndX;
+            if (Math.abs(selisih) > 45) {
+                geserSlide(selisih > 0 ? 1 : -1);
+            }
+        }, { passive: true });
+
         renderHeroIndicators();
         keSlide(0);
 
@@ -2413,7 +2876,7 @@ Hari ini bukan sekadar garis akhir dari enam tahun perjalanan belajar di bangku 
 
         function geserPTK(arah) {
             const row = document.getElementById('ptkRow');
-            row.scrollBy({ left: arah * 220, behavior: 'smooth' });
+            row.scrollBy({ left: arah * 200, behavior: 'smooth' });
         }
 
         function kirimPesan(event) {
@@ -2479,7 +2942,7 @@ Hari ini bukan sekadar garis akhir dari enam tahun perjalanan belajar di bangku 
             judulEl.textContent = data.judul;
             const daftarFoto = Array.isArray(data.foto) ? data.foto : [];
             fotoAktifList = daftarFoto;
-            subjudulEl.textContent = `${data.kategori} · ${daftarFoto.length} foto (klik foto untuk memperbesar)`;
+            subjudulEl.textContent = `${data.kategori} · ${daftarFoto.length} foto (ketuk foto untuk memperbesar)`;
 
             gridEl.innerHTML = "";
 
